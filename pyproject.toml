@@ -1,0 +1,19 @@
+[project]
+name = "snowkit"
+version = "0.1.0"
+description = "Streamlit-style bootstrap for Python + Snowflake projects in VS Code"
+requires-python = ">=3.9"
+dependencies = ["snowflake-snowpark-python[pandas]>=1.20"]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.0", "pyarrow>=14"]
+
+[project.scripts]
+snowkit = "snowkit.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["snowkit"]
