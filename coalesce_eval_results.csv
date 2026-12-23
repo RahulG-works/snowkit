@@ -1,0 +1,86 @@
+﻿suite,id,claim,status,expected,actual
+FINDING,F01,"[High] TRANSFORM_DIM_NETWORK_ASSET_030 uses LOCATION_SECURITY_CODE, which its source lacks",OPEN,evidence present,94 nodes downstream
+FINDING,F02,[High] A cost node joins to the test database EDW_TEST_RAW,OPEN,evidence present,TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_WORK_ORDER_ACTIVITY_COSTS_02
+FINDING,F03,"[High] DIMDDACONTRACT left joins to its own copy, then filters out unmatched (new) rows",OPEN,evidence present,"""DIMDDACONTRACT"".""DDAREFERENCEID"" <> 'Unknown' AND ""STAGE_DIMDDACONTRACT"".""DDAREFERENCEID"""
+FINDING,F04,"[High] DIMDDAFILE left joins to its own copy, then filters out unmatched (new) rows",OPEN,evidence present,"""DIMDDAFILE"".""FILENAME"" <> 'No File' AND ""STAGE_DIMDDAFILE"".""FILENAME"" <> 'No File'"
+FINDING,F05,[High] Gas maintenance cost node uses column names its sources no longer have,OPEN,evidence present,11 names
+FINDING,F06,"[High] Expected ICP count node uses ROWISCURRENT, which DIMNETWORKICP lacks",OPEN,evidence present,
+FINDING,F07,[High] Maintenance planning loop,OPEN,evidence present,19 nodes
+FINDING,F08,[High] Notification loop,OPEN,evidence present,6 nodes
+FINDING,F09,[Medium] Network consumption reads its own earlier load,OPEN,evidence present,4 nodes
+FINDING,F10,[Medium] Controlling document header reads its own earlier load,OPEN,evidence present,2 nodes
+FINDING,F11,[Medium] EIEP1 electricity detail reads its own earlier load,OPEN,evidence present,2 nodes
+FINDING,F12,[Medium] EIEP1 gas detail reads its own earlier load,OPEN,evidence present,2 nodes
+FINDING,F13,[Medium] SAP electricity forecast reads its own earlier load,OPEN,evidence present,2 nodes
+FINDING,F14,[Medium] Smart meter dimensions build keys from the highest existing value,OPEN,evidence present,10 nodes
+FINDING,F15,[Medium] Facts with no business key flagged,OPEN,evidence present,"8: FACT_CUSTOMER_PROJECT_VARIATION, FACT_DISTRIBUTED_GENERATION_EVENT, FACT_DISTRIBUTED_GENERATION_RESERVATION, FACT_ELECTRICITY_NETWORK_SECTION, FACT_MATERIAL_DOCUMENTS, FACT_HSE_STATISTICS, FACT_HALF_HOURLY_ESTIMATED_USAGE, FACT_HALF_HOURLY_USAGE"
+FINDING,F16,[Medium] Facts that need 12 or more key columns,OPEN,evidence present,"{'FACT_FINANCIAL_COST_TRANSACTION_ACTUALS': 23, 'FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN': 12, 'FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS': 19, 'FACT_NETWORK_ASSET_MAINTENANCE': 19, 'FACT_PROFIT_CENTER_BUDGET': 15}"
+FINDING,F17,[Medium] Fewer than half of facts and dimensions have a test,OPEN,evidence present,13 of 171
+FINDING,F18,[Medium] Fixed dates in join or filter SQL,OPEN,evidence present,7 nodes
+FINDING,F19,[Low] KPI rate 0.0638 is typed into the SQL,OPEN,evidence present,3 nodes
+FINDING,F20,[Low] Columns with broken lineage,OPEN,evidence present,1797
+FINDING,F21,[Low] Estimated usage fact has keys that are always 0,OPEN,evidence present,"DDA_CONTRACT_KEY, METER_DATA_PROVIDER_KEY, DDA_FILE_KEY"
+CONTROL,C01,No live SQL refers to a missing node; only switched-off scripts do,PASS,true,"11 missing, 0 in live SQL"
+CONTROL,C02,"DIMTRANSFORMER keeps new rows, because its filter handles nulls",PASS,true,
+CONTROL,C03,Every key in the maintenance fact has a default value,PASS,true,19 keys
+CONTROL,C04,Every cross join matches a pattern already reviewed as deliberate,PASS,true,all reviewed
+MODEL,M01,Nodes in the repo,PASS,2398,2398
+MODEL,M02,"Nodes per layer: raw+legacy, enriched, transform, curated, data products",PASS,"(514, 806, 614, 238, 226)","(514, 806, 614, 238, 226)"
+MODEL,M03,Facts and dimensions,PASS,"(43, 128)","(43, 128)"
+MODEL,M04,Every fact key resolves to a dimension (unresolved keys),PASS,0,0
+MODEL,M05,"Fact keys, dimensions linked, links confirmed by lineage",PASS,"(298, 110, 290)","(298, 110, 290)"
+MODEL,M06,Dimensions shared by two or more facts,PASS,40,40
+MODEL,M07,Facts linked to DIM_ICP,PASS,13,13
+MODEL,M08,"Dimensions no fact links to, and those nothing reads",PASS,"(18, 5)","(18, 5)"
+MODEL,M09,Dimensions with a business key,PASS,128,128
+MODEL,M10,Dimensions with a surrogate key flagged,PASS,109,109
+MODEL,M11,Dimensions versioned by Coalesce (Type 2),PASS,4,4
+MODEL,M12,Dimensions and facts with audit dates,PASS,"(118, 37)","(118, 37)"
+MODEL,M13,Facts loaded from a single step,PASS,42,42
+MODEL,M14,Curated dimension views,PASS,29,29
+DETECTOR,D01,Catches: Hardcoded table reference (P_HARDCODED),PASS,Hardcoded table reference,Hardcoded table reference
+DETECTOR,D02,Catches: In a dependency cycle (P_LOOP_A),PASS,In a dependency cycle,In a dependency cycle
+DETECTOR,D03,Catches: In a dependency cycle (P_LOOP_B),PASS,In a dependency cycle,In a dependency cycle
+DETECTOR,D04,Catches: Missing upstream node (P_MISSING),PASS,Missing upstream node,Missing upstream node
+DETECTOR,D05,Catches: Broken lineage: source node removed (P_NODE_GONE),PASS,Broken lineage: source node removed,Broken lineage: source node removed
+DETECTOR,D06,Catches: Broken lineage: source column removed (P_COL_GONE),PASS,Broken lineage: source column removed,Broken lineage: source column removed
+DETECTOR,D07,Catches: No business key flagged (P_NO_BK),PASS,No business key flagged,No business key flagged
+DETECTOR,D08,Catches: No tests (P_NO_TEST),PASS,No tests,No tests
+DETECTOR,D09,Catches: Nullable business key (P_NULL_BK),PASS,Nullable business key,Nullable business key
+DETECTOR,D10,Catches: Duplicate column name (P_DUP_COL),PASS,Duplicate column name,Duplicate column name
+DETECTOR,D11,Catches: CROSS JOIN (P_CROSS),PASS,CROSS JOIN,CROSS JOIN
+DETECTOR,D12,Catches: SELECT * (P_STAR),PASS,SELECT *,SELECT *
+DETECTOR,D13,Catches: Override SQL in use (P_OVERRIDE),PASS,Override SQL in use,Override SQL in use
+DETECTOR,D14,Catches: Dead-end stage (P_DEAD_STAGE),PASS,Dead-end stage,Dead-end stage
+DETECTOR,D15,Catches: Reads source directly (P_DIRECT),PASS,Reads source directly,Reads source directly
+DETECTOR,D16,Catches: Wide join (P_WIDE),PASS,Wide join,Wide join
+DETECTOR,D17,Catches: Unused source (SRC_UNUSED),PASS,Unused source,Unused source
+DETECTOR,D18,Catches: Invalid YAML (yml),PASS,Invalid YAML,Invalid YAML
+DETECTOR,D19,Catches: Conflicting data type (text vs number),PASS,MIXED,
+DETECTOR,D20,Stays quiet: CLEAN_DIM has no issues,PASS,nothing,nothing
+DETECTOR,D21,Stays quiet: CLEAN_FACT has no issues,PASS,nothing,nothing
+DETECTOR,D22,Stays quiet: CLEAN_STAGE has no issues,PASS,nothing,nothing
+DETECTOR,D23,Stays quiet: N_BELOW_LOOP is not 'In a dependency cycle',PASS,nothing,nothing
+DETECTOR,D24,Stays quiet: N_NO_LINK is not 'In a dependency cycle',PASS,nothing,nothing
+DETECTOR,D25,Stays quiet: N_FROM_SQL is not 'Broken lineage: source node removed',PASS,nothing,nothing
+DETECTOR,D26,Stays quiet: a length difference is not a type conflict,PASS,nothing,
+GAP,G01,SQL uses a column its source lacks,GAP,handled,nothing reported
+GAP,G02,Filter cancels a left join and drops new rows,GAP,handled,nothing reported
+GAP,G03,Switched-off override script should not count as a missing node,GAP,handled,Missing upstream node
+GAP,G04,Custom fact type with no business key,GAP,handled,nothing reported
+GAP,G05,Key built from the highest existing value,GAP,handled,CROSS JOIN
+WAREHOUSE,W01,Check 1: columns used by the SQL are missing,INCONCLUSIVE,,no source table found in the database searched
+WAREHOUSE,W02,Check 3: new contracts and files are missing,NOT RUN,Snowflake result,
+WAREHOUSE,W03,Check 4a: test order lines differ from production,CONFIRMED,,7626 missing and 87 different of 359010
+WAREHOUSE,W04,Check 4b: cost is on the wrong side of the KPI split,NOT RUN,Snowflake result,
+WAREHOUSE,W05,Check 6: generated keys are duplicated,NOT RUN,Snowflake result,
+WAREHOUSE,W06,Check 7: business keys are duplicated,NOT RUN,Snowflake result,
+WAREHOUSE,W07,Check 8: a default row is missing,NOT RUN,Snowflake result,
+WAREHOUSE,W08,Check 9: fact rows point to no dimension row,NOT RUN,Snowflake result,
+WAREHOUSE,W09,Check 10a: fact rows are repeated,NOT RUN,Snowflake result,
+JUDGMENT,J01,"Do data owners agree with the High, Medium and Low ratings?",REVIEW,,
+JUDGMENT,J02,"Is the grain described for each fact correct, as confirmed by its owner?",REVIEW,,
+JUDGMENT,J03,Do the six subject areas match how the business talks about its data?,REVIEW,,
+JUDGMENT,J04,"Are the three nodes with outdated column names still scheduled, or already retired?",REVIEW,,
+JUDGMENT,J05,Are the fixed dates (such as 2026-04-01) deliberate business rules?,REVIEW,,
+JUDGMENT,J06,Does each proposed fix give the expected result in a non-production environment?,REVIEW,,
