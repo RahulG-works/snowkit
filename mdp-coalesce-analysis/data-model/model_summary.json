@@ -1,0 +1,295 @@
+{
+  "nodes": 2398,
+  "columns": 85836,
+  "curated_entities": 238,
+  "curated_by_type": {
+    "Persistent Stage": 18,
+    "Dimension": 128,
+    "Fact": 41,
+    "Dynamic Table Work": 1,
+    "View": 47,
+    "External data (302)": 1,
+    "Fact - Looped Load": 2
+  },
+  "dimensions": 128,
+  "facts": 43,
+  "dimension_key_basis": {
+    "flagged_surrogate_key": 109,
+    "none": 3,
+    "unflagged_leading_key_column": 16
+  },
+  "unresolved_key_like_columns": 8,
+  "curated_relationship_rows_by_evidence": {
+    "column_lineage": 301,
+    "exact_key_name_match": 25,
+    "naming_convention": 32
+  },
+  "dimensions_with_surrogate_key": 109,
+  "dimensions_without_surrogate_key": [
+    "CURATED_DEFAULT.BRIDGE_NETWORK_ASSET_SERIAL_NUMBERS",
+    "CURATED_DEFAULT.DIM_DATE",
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_FUEL_TYPE",
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_STANDARD",
+    "CURATED_DEFAULT.DIM_ELECTRICITY_NETWORK_SECTION",
+    "CURATED_DEFAULT.DIM_ICP_REGISTRY_HISTORY",
+    "CURATED_DEFAULT.DIM_ICP_VECTOR_HISTORY",
+    "CURATED_DEFAULT.DIM_MONTH",
+    "CURATED_DEFAULT.DIM_TIME_OF_DAY",
+    "CURATED_SMARTMETER.DIMDDACONTRACT",
+    "CURATED_SMARTMETER.DIMDDAFILE",
+    "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION",
+    "CURATED_SMARTMETER.DIMICPREGISTRY",
+    "CURATED_SMARTMETER.DIMMETERDATAPROVIDER",
+    "CURATED_SMARTMETER.DIMMETSERVICEELEMENT",
+    "CURATED_SMARTMETER.DIMMETSERVICELOCATION",
+    "CURATED_SMARTMETER.DIMNETWORKICP",
+    "CURATED_SMARTMETER.DIMTRADINGPERIOD",
+    "CURATED_SMARTMETER.DIMTRANSFORMER"
+  ],
+  "dimensions_without_business_key": [
+
+  ],
+  "facts_without_business_key": [
+    "CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION",
+    "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT",
+    "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+    "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION",
+    "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+    "CURATED_SAFETY.FACT_HSE_STATISTICS",
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+  ],
+  "scd": {
+    "Type 1": 124,
+    "Type 2 (versioned)": 4
+  },
+  "relationship_rows": 792,
+  "relationship_rows_by_evidence": {
+    "column_lineage": 668,
+    "exact_key_name_match": 92,
+    "naming_convention": 32
+  },
+  "relationship_rows_by_child_layer": {
+    "4 Curated": 358,
+    "5 Data Product": 434
+  },
+  "curated_relationship_rows": 358,
+  "curated_entity_pairs": 318,
+  "curated_pairs_fact_to_dim": 258,
+  "curated_pairs_dim_to_dim": 7,
+  "curated_pairs_other_to_dim": 53,
+  "facts_with_no_dimension_reference": [
+
+  ],
+  "dimensions_not_referenced_by_curated_entity": [
+    "CURATED_DEFAULT.BRIDGE_NETWORK_ASSET_SERIAL_NUMBERS",
+    "CURATED_DEFAULT.DIM_CUSTOMER",
+    "CURATED_DEFAULT.DIM_ICP_REGISTRY_HISTORY",
+    "CURATED_DEFAULT.DIM_ICP_VECTOR_HISTORY",
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_ACTIVITY_FSP",
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_CHARACTERISTICS",
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_NOTIFICATION_TASKS",
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_WORK_ORDER_ACTIVITY_COSTS",
+    "CURATED_DEFAULT.DIM_NOTIFICATION_CAUSES",
+    "CURATED_DEFAULT.DIM_NOTIFICATION_QUALITY",
+    "CURATED_DEFAULT.DIM_SALES_DOCUMENT_SCHEDULE_LINE",
+    "CURATED_DEFAULT.DIM_TRANSFER_ORDER",
+    "CURATED_DEFAULT.DIM_TRANSFER_ORDER_ITEM",
+    "CURATED_DEFAULT.DIM_VENDOR_PURCHASING",
+    "CURATED_SMARTMETER.DIMMETSERVICEELEMENT",
+    "CURATED_SMARTMETER.DIMMETSERVICELOCATION"
+  ],
+  "top_referenced_dimensions": {
+    "CURATED_DEFAULT.DIM_DATE": 56,
+    "CURATED_DEFAULT.DIM_ICP": 13,
+    "CURATED_DEFAULT.DIM_TIME_OF_DAY": 13,
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT": 11,
+    "CURATED_CUSTOMER.DIM_SERVICE_REQUEST": 8,
+    "CURATED_DEFAULT.DIM_PLANT": 7,
+    "CURATED_DEFAULT.DIM_WBS_ELEMENT": 7,
+    "CURATED_DEFAULT.DIM_MONTH": 6,
+    "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION": 6,
+    "CURATED_SMARTMETER.DIMNETWORKICP": 6,
+    "CURATED_DEFAULT.DIM_COMPANY": 5,
+    "CURATED_DEFAULT.DIM_FINANCIAL_ACCOUNT": 5,
+    "CURATED_DEFAULT.DIM_FINANCIAL_COST_CENTER": 5,
+    "CURATED_DEFAULT.DIM_FISCAL_PERIOD": 5,
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET": 5,
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_ACTIVITY": 5,
+    "CURATED_DEFAULT.DIM_UNIT_OF_MEASURE": 5,
+    "CURATED_DEFAULT.DIM_VALUE_TYPE_VERSION": 5,
+    "CURATED_CUSTOMER.DIM_CUSTOMER_PROJECT": 4,
+    "CURATED_DEFAULT.DIM_CURRENCY": 4
+  },
+  "facts_by_dimension_count": {
+    "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS": 20,
+    "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS": 18,
+    "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS": 18,
+    "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE": 15,
+    "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN": 12,
+    "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET": 12,
+    "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION": 9,
+    "CURATED_CALLCENTRE.FACT_CALL_LOG": 8,
+    "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM": 8,
+    "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT": 8,
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE": 8,
+    "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY": 7,
+    "CURATED_CUSTOMER.FACT_ORDER_LINE": 7,
+    "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET": 7,
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE": 7,
+    "CURATED_SMARTMETER.FACT_POWER_QUALITY": 7,
+    "CURATED_CUSTOMER.FACT_OUTAGE_ETR": 6,
+    "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT": 6,
+    "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT": 5,
+    "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY": 5,
+    "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION": 4,
+    "CURATED_CUSTOMER.FACT_SERVICE_REQUEST": 4,
+    "CURATED_DEFAULT.FACT_DISTRIBUTION_FEEDER_LOAD": 4,
+    "CURATED_DEFAULT.FACT_FIBRE_BOX_ALARM": 4,
+    "CURATED_DEFAULT.FACT_MEASUREMENT_READING": 4,
+    "CURATED_DEFAULT.FACT_PROJECT_STOCK": 4,
+    "CURATED_DEFAULT.FACT_STANDARD": 4,
+    "CURATED_SMARTMETER.FACT_NETWORK_CONSUMPTION": 4,
+    "CURATED_DEFAULT.FACT_TAG_READING": 3,
+    "CURATED_DEFAULT.FACT_ZONE_SUBSTATION_LOAD": 3,
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_TRANSFORMER_SUMMARY": 3,
+    "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS": 3,
+    "CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION": 2,
+    "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION": 2,
+    "CURATED_DEFAULT.FACT_FIXED_ASSET": 2,
+    "CURATED_DEFAULT.FACT_FIXED_ASSET_REGULATORY": 2,
+    "CURATED_SAFETY.FACT_CONTRACTOR_HOURS": 2,
+    "CURATED_SAFETY.FACT_HSE_STATISTICS": 2,
+    "CURATED_SMARTMETER.FACTDDAFILEAUDIT": 2,
+    "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE_SUMMARY_ICP_MONTH": 2,
+    "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION": 2,
+    "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION_DAILY": 2,
+    "CURATED_DEFAULT.FACT_HALF_HOURLY_USAGE_SUMMARY_MONTH": 1
+  },
+  "layer_edges": [
+    {
+      "from": "3 Transform",
+      "to": "3 Transform",
+      "edges": 704
+    },
+    {
+      "from": "2 Enriched",
+      "to": "3 Transform",
+      "edges": 630
+    },
+    {
+      "from": "1 Raw/Source",
+      "to": "2 Enriched",
+      "edges": 462
+    },
+    {
+      "from": "2 Enriched",
+      "to": "2 Enriched",
+      "edges": 376
+    },
+    {
+      "from": "4 Curated",
+      "to": "3 Transform",
+      "edges": 373
+    },
+    {
+      "from": "4 Curated",
+      "to": "5 Data Product",
+      "edges": 201
+    },
+    {
+      "from": "3 Transform",
+      "to": "4 Curated",
+      "edges": 172
+    },
+    {
+      "from": "4 Curated",
+      "to": "4 Curated",
+      "edges": 105
+    },
+    {
+      "from": "2 Enriched",
+      "to": "5 Data Product",
+      "edges": 82
+    },
+    {
+      "from": "1 Raw/Source",
+      "to": "3 Transform",
+      "edges": 54
+    },
+    {
+      "from": "5 Data Product",
+      "to": "5 Data Product",
+      "edges": 40
+    },
+    {
+      "from": "3 Transform",
+      "to": "2 Enriched",
+      "edges": 29
+    },
+    {
+      "from": "1 Raw/Source",
+      "to": "4 Curated",
+      "edges": 9
+    },
+    {
+      "from": "3 Transform",
+      "to": "1 Raw/Source",
+      "edges": 9
+    },
+    {
+      "from": "4 Curated",
+      "to": "2 Enriched",
+      "edges": 6
+    },
+    {
+      "from": "2 Enriched",
+      "to": "4 Curated",
+      "edges": 5
+    },
+    {
+      "from": "1 Raw/Source",
+      "to": "1 Raw/Source",
+      "edges": 5
+    },
+    {
+      "from": "5 Data Product",
+      "to": "4 Curated",
+      "edges": 3
+    },
+    {
+      "from": "1 Raw/Source",
+      "to": "5 Data Product",
+      "edges": 1
+    }
+  ],
+  "nodes_by_layer": {
+    "1 Raw/Source": 514,
+    "2 Enriched": 806,
+    "3 Transform": 614,
+    "4 Curated": 238,
+    "5 Data Product": 226
+  },
+  "forward_edges": 1616,
+  "non_forward_edges": {
+    "within_layer": 1230,
+    "backward": 420
+  },
+  "location_edge_pairs": 121,
+  "total_edges": 3266,
+  "data_product_objects": 226,
+  "data_product_objects_by_location": {
+    "DP_002_NETWORK_ASSET": 64,
+    "DP_004": 8,
+    "DP_006": 3,
+    "DP_007": 4,
+    "DP_008_CUSTOMER_EXP": 38,
+    "DP_009": 15,
+    "DP_010": 30,
+    "DP_012_NETWORK_PERFORMANCE": 2,
+    "DP_013_SUPPLY_CHAIN": 19,
+    "DP_014_HEALTH_AND_SAFETY": 18,
+    "DP_015_SMARTMETER": 20,
+    "DP_TRANSFORMER_CAPACITY": 5
+  }
+}

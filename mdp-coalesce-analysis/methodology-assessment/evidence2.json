@@ -1,0 +1,252 @@
+{
+  "enriched_persistent_stage": {
+    "count": 202,
+    "truncateBefore": {
+      "true": 76,
+      "false": 65,
+      "nil": 61
+    },
+    "insertStrategy": {
+      "\"UNION ALL\"": 126,
+      "nil": 64,
+      "\"UNION\"": 9,
+      "\"INSERT\"": 2,
+      "\"\"": 1
+    }
+  },
+  "curated_dimension": {
+    "count": 128,
+    "truncateBefore": {
+      "false": 92,
+      "nil": 36
+    },
+    "insertStrategy": {
+      "\"UNION ALL\"": 91,
+      "nil": 36,
+      "\"UNION\"": 1
+    }
+  },
+  "curated_fact": {
+    "count": 43,
+    "truncateBefore": {
+      "nil": 39,
+      "true": 3,
+      "false": 1
+    },
+    "insertStrategy": {
+      "nil": 39,
+      "\"UNION ALL\"": 2,
+      "\"INSERT\"": 1,
+      "\"UNION\"": 1
+    }
+  },
+  "transform_31": {
+    "count": 599,
+    "truncateBefore": {
+      "true": 593,
+      "false": 6
+    },
+    "insertStrategy": {
+      "\"INSERT\"": 545,
+      "\"UNION ALL\"": 33,
+      "\"UNION\"": 21
+    }
+  },
+  "raw_copy_into": {
+    "count": 111,
+    "truncateBefore": {
+      "true": 68,
+      "false": 34,
+      "nil": 9
+    },
+    "insertStrategy": {
+      "nil": 108,
+      "\"INSERT\"": 3
+    }
+  },
+  "curated_persistent_stage": {
+    "count": 18,
+    "truncateBefore": {
+      "false": 9,
+      "true": 6,
+      "nil": 3
+    },
+    "insertStrategy": {
+      "\"UNION ALL\"": 13,
+      "nil": 3,
+      "\"UNION\"": 2
+    }
+  },
+  "enriched_name_kind": {
+    "\"CURRENT\"": 394,
+    "\"CDC\"": 317,
+    "\"other\"": 95
+  },
+  "enriched_kind_by_type": {
+    "\"CURRENT:32/view\"": 200,
+    "\"CDC:80/dynamic table\"": 134,
+    "\"CURRENT:80/dynamic table\"": 125,
+    "\"CDC:32/view\"": 114,
+    "\"CDC:30/table\"": 69,
+    "\"CURRENT:30/table\"": 68,
+    "\"other:30/table\"": 65,
+    "\"other:32/view\"": 30,
+    "\"CURRENT:32/table\"": 1
+  },
+  "enriched_with_hvr_change_cols": 0,
+  "raw_with_hvr_change_cols": 288,
+  "raw_total_sources": 514,
+  "transform_reads_enriched_kind": {
+    "\"CURRENT\"": 561,
+    "\"other\"": 60,
+    "\"CDC\"": 9
+  },
+  "dp_reads_enriched_kind": {
+    "\"CURRENT\"": 44,
+    "\"other\"": 38
+  },
+  "enriched_cdc_downstream_any": 6,
+  "overlapping_dimension_names": [
+    [
+      "CURATED_DEFAULT.DIM_TRADING_PERIOD",
+      "CURATED_SMARTMETER.DIMTRADINGPERIOD"
+    ],
+    [
+      "CURATED_DEFAULT.DIM_TRANSFORMER",
+      "CURATED_SMARTMETER.DIMTRANSFORMER"
+    ]
+  ],
+  "icp_dimensions": [
+    "CURATED_DEFAULT.DIM_ICP",
+    "CURATED_DEFAULT.DIM_ICP_REGISTRY_HISTORY",
+    "CURATED_DEFAULT.DIM_ICP_VECTOR_HISTORY",
+    "CURATED_SMARTMETER.DIMICPREGISTRY",
+    "CURATED_SMARTMETER.DIMNETWORKICP"
+  ],
+  "date_like_curated_objects": [
+    "DIM_DATE (25/table)",
+    "DIM_MONTH (25/table)",
+    "V_NDS_DIM_DATE (32/view)",
+    "DIM_DATE_SF (32/view)"
+  ],
+  "customer_dimensions": [
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT",
+    "CURATED_DEFAULT.DIM_CUSTOMER"
+  ],
+  "legacy_named_curated": 14,
+  "corrections_applied": 7,
+  "corrected_fact_dim_pairs": 260,
+  "dims_referenced_by_facts": 110,
+  "dims_shared_by_2plus_facts": 41,
+  "dims_shared_across_2plus_curated_locations": [
+    "DIM_DATE (5 locations, 35 facts)",
+    "DIM_TIME_OF_DAY (4 locations, 8 facts)",
+    "DIM_SERVICE_REQUEST (2 locations, 7 facts)",
+    "DIM_ICP (3 locations, 13 facts)",
+    "DIM_TRANSFORMER (2 locations, 2 facts)",
+    "DIM_MONTH (2 locations, 3 facts)"
+  ],
+  "dims_cross_location_reference": 42,
+  "facts_with_calendar_dimension": 37,
+  "facts_without_calendar_dimension": [
+    "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION",
+    "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION",
+    "CURATED_DEFAULT.FACT_FIXED_ASSET",
+    "CURATED_DEFAULT.FACT_FIXED_ASSET_REGULATORY",
+    "CURATED_DEFAULT.FACT_PROJECT_STOCK",
+    "CURATED_DEFAULT.FACT_STANDARD"
+  ],
+  "fact_dim_count_distribution": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    12,
+    12,
+    15,
+    18,
+    18,
+    20
+  ],
+  "fact_rel_evidence": {
+    "\"column_lineage\"": 248,
+    "\"naming_convention\"": 29,
+    "\"exact_key_name_match\"": 21
+  },
+  "top_shared_dims": {
+    "DIM_DATE": 35,
+    "DIM_ICP": 13,
+    "DIM_TIME_OF_DAY": 8,
+    "DIM_SERVICE_REQUEST": 7,
+    "DIM_PLANT": 7,
+    "DIM_CUSTOMER_ACCOUNT": 6,
+    "DIM_WBS_ELEMENT": 6,
+    "DIM_FINANCIAL_ACCOUNT": 5,
+    "DIM_FINANCIAL_COST_CENTER": 5,
+    "DIM_VALUE_TYPE_VERSION": 5,
+    "DIM_FISCAL_PERIOD": 5,
+    "DIM_COMPANY": 5
+  },
+  "dp_objects_only_curated_or_dp": 171,
+  "dp_objects_reading_enriched_directly": 53,
+  "dp_objects_no_deps": 1,
+  "dp_enriched_direct_by_product": {
+    "\"DP_010\"": 27,
+    "\"DP_009\"": 9,
+    "\"DP_014_HEALTH_AND_SAFETY\"": 9,
+    "\"DP_008_CUSTOMER_EXP\"": 7,
+    "\"DP_004\"": 1
+  },
+  "curated_to_transform_by_upstream_type": {
+    "Curated(25)->Transform": 293,
+    "Curated(30)->Transform": 7,
+    "Curated(32)->Transform": 52,
+    "Curated(80)->Transform": 2,
+    "Curated(26)->Transform": 8,
+    "Curated(56)->Transform": 11
+  },
+  "legacy_nds_consumers": [
+    "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION",
+    "CURATED_SMARTMETER.DIMICPREGISTRY",
+    "CURATED_SMARTMETER.DIMMETSERVICEELEMENT",
+    "CURATED_SMARTMETER.DIMMETSERVICELOCATION",
+    "CURATED_SMARTMETER.DIMNETWORKICP",
+    "CURATED_SMARTMETER.DIMTRANSFORMER",
+    "ENRICHED_DEFAULT.ENRICHED_PI_CURRENT_PICOMP2",
+    "TRANSFORM_CALLCENTRE.TRANSFORM_TRANSCRIPTS_METADATA",
+    "TRANSFORM_SMARTMETER.STAGE_DIMMETERDATAPROVIDER_FINAL"
+  ]
+}

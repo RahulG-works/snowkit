@@ -1,0 +1,14 @@
+job_id,job_name,selector_kind,location,name,selector_type,wildcard
+40,Process Conan,include,TRANSFORM_CALLCENTRE,TRANSFORM_LATEST_RECORD_PER_ICP,node,false
+69,Process DIM_TRANSFORMER,include,TRANSFORM_DEFAULT,TRANSFORM_DIM_TRANSFORMER_1,node,false
+69,Process DIM_TRANSFORMER,include,TRANSFORM_DEFAULT,TRANSFORM_DIM_TRANSFORMER_2,node,false
+33,Process Network Asset Management and Maintenance,exclude,ENRICHED_DEFAULT,ENRICHED_CDC_STANDARDS,node,false
+33,Process Network Asset Management and Maintenance,exclude,ENRICHED_DEFAULT,ENRICHED_CURRENT_STANDARDS,node,false
+84,Process Network Section Model,include,TRANSFORM_DEFAULT,TRANSFORM_ELECTRICITY_NETWORK_SECTION_PATH_03,node,false
+84,Process Network Section Model,include,TRANSFORM_DEFAULT,TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_165,node,false
+84,Process Network Section Model,include,TRANSFORM_DEFAULT,TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_225,node,false
+84,Process Network Section Model,include,TRANSFORM_DEFAULT,TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_325,node,false
+82,Process Safety Culture,include,DP_010,SAFETY_CULTURE_DATA_FEED_FOR_INSPECTION_ITEMS_CRITICAL_RISK_QUESTIONS,node,false
+26,Process VTS Extracts,include,BI_SMARTMETER,FACT_LOOSE_NEUTRAL_DETECTION,node,false
+26,Process VTS Extracts,exclude,BI_CORE,DIM_DATE,node,false
+20,Process to DIM_DATE,include,BI_CORE,DIM_DATE,node,false

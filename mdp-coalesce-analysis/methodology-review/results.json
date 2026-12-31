@@ -1,0 +1,1589 @@
+{
+  "sha256": [
+    "279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797",
+    "24204f25d5d8fedf0b074b83d431b7b5e871e8692489c6b5ac08fc101e824d66"
+  ],
+  "file_count": 2618,
+  "templates": [
+    "Fact-Fact",
+    "Dimension-Dimension",
+    "Stage-Stage",
+    "Transform-LoopedLoad-55",
+    "PersistentStage-persistentStage",
+    "Dimension-25",
+    "View-View",
+    "PersistentStage-30",
+    "Fact-26",
+    "Transform-31",
+    "Transform-Date-33",
+    "CopyInto-76",
+    "DynamicTableWork-80",
+    "View-32",
+    "Fact-LoopedLoad-56"
+  ],
+  "bus_files": [
+
+  ],
+  "template_checks": {
+    "Dimension-25": [
+      [
+        24,
+        "{{ ref_no_link(\"TAG\", \"RETENTION_POLICY\")}} = '{{ retention_info.retentionDisposalType }}:{{ retention_info. retentionDuration }}:{{ retention_info.retentionPeriodType }}:{{ retention_info.retentionDateColumn.name }}';"
+      ],
+      [
+        41,
+        "{% set is_type_2 = columns | selectattr(\"isChangeTracking\") | list | length > 0 %}"
+      ],
+      [
+        53,
+        "{% if node.materializationType == 'table' %}"
+      ],
+      [
+        64,
+        "{% if config.truncateBefore %}"
+      ],
+      [
+        66,
+        "TRUNCATE IF EXISTS {{ ref_no_link(node.location.name, node.name) }}"
+      ],
+      [
+        75,
+        "MERGE INTO {{ ref_no_link(node.location.name, node.name) }}USING"
+      ],
+      [
+        136,
+        "{% if is_type_2 %}"
+      ],
+      [
+        141,
+        "MERGE INTO {{ ref_no_link(node.location.name, node.name) }} \"TGT\""
+      ],
+      [
+        526,
+        "{# SCD-Type 1 Dimension == #}"
+      ],
+      [
+        529,
+        "MERGE INTO {{ ref_no_link(node.location.name, node.name) }} \"TGT\""
+      ]
+    ],
+    "Transform-31": [
+      [
+        8,
+        "{% if node.materializationType == 'table' %}"
+      ],
+      [
+        16,
+        "{% if config.truncateBefore %}"
+      ],
+      [
+        19,
+        "TRUNCATE IF EXISTS {{ ref_no_link(node.location.name, node.name) }}"
+      ]
+    ],
+    "Fact-26": [
+      [
+        12,
+        "{{ ref_no_link(\"TAG\", \"RETENTION_POLICY\")}} = '{{ retention_info.retentionDisposalType }}:{{ retention_info. retentionDuration }}:{{ retention_info.retentionPeriodType }}:{{ retention_info.retentionDateColumn.name }}';"
+      ],
+      [
+        34,
+        "{% if node.materializationType == 'table' %}"
+      ],
+      [
+        47,
+        "MERGE INTO {{ ref_no_link(node.location.name, node.name) }} \"TGT\""
+      ]
+    ],
+    "Fact-LoopedLoad-56": [
+      [
+        27,
+        "SET TAG {{ ref_no_link(\"TAG\", \"RETENTION_POLICY\")}} = '{{ retention_info.retentionDisposalType }}:{{ retention_info. retentionDuration }}:{{ retention_info.retentionPeriodType }}:{{ retention_info.retentionDateColumn.name }}'"
+      ]
+    ]
+  },
+  "counts": [
+    2398,
+    85836,
+    [
+      514,
+      806,
+      614,
+      238,
+      226
+    ],
+    {
+      "30": 235,
+      "25": 128,
+      "26": 41,
+      "80": 265,
+      "32": 554,
+      "external-data-package-120:::302": 2,
+      "56": 2,
+      "data-security-package:::455": 64,
+      "snowflake-cortex-300:::499": 1,
+      "Source": 393,
+      "76": 111,
+      "base-node-types-134:::204": 1,
+      "31": 599,
+      "33": 1,
+      "55": 1
+    },
+    3266,
+    420
+  ],
+  "types": {
+    "30/table": 18,
+    "25/table": 127,
+    "26/table": 41,
+    "80/dynamic table": 1,
+    "32/view": 46,
+    "32/table": 1,
+    "external-data-package-120:::302/table": 1,
+    "25/view": 1,
+    "56/table": 2
+  },
+  "governance": [
+    [
+      120,
+      90,
+      9,
+      423,
+      2,
+      120
+    ],
+    [
+      806,
+      775,
+      27,
+      179,
+      0,
+      485
+    ],
+    [
+      34,
+      601,
+      41,
+      259,
+      5,
+      14
+    ],
+    [
+      237,
+      227,
+      17,
+      203,
+      2,
+      196
+    ],
+    [
+      161,
+      222,
+      19,
+      140,
+      0,
+      7
+    ]
+  ],
+  "domains": {
+    "Customer": 48,
+    "Electricity": 175,
+    "Digital": 4,
+    "Electricity - Data": 3,
+    "": 1,
+    "Policy Insights Regulations & Sustainability": 2,
+    "Legal & Assurance": 2,
+    "Electricity - Operate and Maintain": 3
+  },
+  "retention": [
+    [
+      238,
+      196,
+      0,
+      {
+        "Retain:3:Years": 4,
+        "Retain:7:Years": 4,
+        "Remove:999:Years": 50,
+        "Remove:10:Years": 49,
+        "Remove:7:Years": 60,
+        "Remove:99:Years": 1,
+        "::": 42,
+        "Retain:10:Years": 1,
+        "Remove:120:Years": 8,
+        "Remove:8:Years": 11,
+        "Remove:9999:Years": 3,
+        "Remove:100:Years": 1,
+        "Retain:999:Years": 2,
+        "Retain:0:Indefinitely": 1,
+        "Retain:99:Years": 1
+      }
+    ],
+    [
+      128,
+      128,
+      0,
+      {
+        "Remove:999:Years": 44,
+        "Remove:10:Years": 25,
+        "Remove:7:Years": 42,
+        "Remove:120:Years": 6,
+        "Remove:8:Years": 10,
+        "Remove:100:Years": 1
+      }
+    ],
+    [
+      43,
+      43,
+      0,
+      {
+        "Remove:7:Years": 17,
+        "Remove:999:Years": 6,
+        "Remove:10:Years": 18,
+        "Remove:8:Years": 1,
+        "Remove:120:Years": 1
+      }
+    ]
+  ],
+  "retention_resolution": {
+    "Retain:1": 13,
+    "Remove:1": 170,
+    "Remove:0": 13,
+    ":0": 42
+  },
+  "retention_status": {
+    "local ID match": 183,
+    "not matched locally": 13,
+    "no policy": 42
+  },
+  "policy_sizes": {
+    "1": 196,
+    "0": 42
+  },
+  "unflagged": [
+    [
+      "BRIDGE_NETWORK_ASSET_SERIAL_NUMBERS",
+      "DIM_NETWORK_ASSET_KEY",
+      "DIM_NETWORK_ASSET_KEY"
+    ],
+    [
+      "DIM_DATE",
+      "DATE_KEY",
+      "CALENDAR_DATE"
+    ],
+    [
+      "DIM_DISTRIBUTED_GENERATION_FUEL_TYPE",
+      "DIM_DISTRIBUTED_GENERATION_FUEL_TYPE_KEY",
+      "FUEL_TYPE_NAME"
+    ],
+    [
+      "DIM_DISTRIBUTED_GENERATION_STANDARD",
+      "DIM_DISTRIBUTED_GENERATION_STANDARD_KEY",
+      "ACCREDITED_PERFORMANCE_STANDARD_NAME"
+    ],
+    [
+      "DIM_ELECTRICITY_NETWORK_SECTION",
+      "DIM_ELECTRICITY_NETWORK_SECTION_KEY",
+      "GIS_SECTION_ID"
+    ],
+    [
+      "DIM_ICP_REGISTRY_HISTORY",
+      "DIM_ICP_KEY",
+      "ICP_NUMBER"
+    ],
+    [
+      "DIM_ICP_VECTOR_HISTORY",
+      "DIM_ICP_KEY",
+      "ICP_NUMBER"
+    ],
+    [
+      "DIM_MONTH",
+      "MONTH_KEY",
+      "CALENDAR_DATE"
+    ],
+    [
+      "DIM_TIME_OF_DAY",
+      "TIME_OF_DAY_KEY",
+      "TIME_OF_DAY"
+    ],
+    [
+      "DIMDDACONTRACT",
+      "DDACONTRACTKEY",
+      "DDAREFERENCEID"
+    ],
+    [
+      "DIMDDAFILE",
+      "DDAFILEKEY",
+      "FILENAME"
+    ],
+    [
+      "DIMENERGYFLOWDIRECTION",
+      "ENERGYFLOWDIRECTIONKEY",
+      "ENERGYFLOWDIRECTIONCODE"
+    ],
+    [
+      "DIMICPREGISTRY",
+      "ICPREGISTRYKEY",
+      "NDSICPKEY"
+    ],
+    [
+      "DIMMETERDATAPROVIDER",
+      "METERDATAPROVIDERKEY",
+      "PROVIDERCODE"
+    ],
+    [
+      "DIMMETSERVICEELEMENT",
+      "METSERVICEELEMENTKEY",
+      "MEASUREMENTELEMENTTYPE"
+    ],
+    [
+      "DIMMETSERVICELOCATION",
+      "METSERVICELOCATIONKEY",
+      "MEASUREMENTLOCATIONNAME"
+    ],
+    [
+      "DIMNETWORKICP",
+      "NETWORKICPKEY",
+      "ICPNUMBER"
+    ],
+    [
+      "DIMTRADINGPERIOD",
+      "TRADINGPERIODKEY",
+      "TRADINGPERIOD"
+    ],
+    [
+      "DIMTRANSFORMER",
+      "TRANSFORMERKEY",
+      "ASSETID"
+    ]
+  ],
+  "bkeys": [
+    128,
+    [
+      "FACT_CUSTOMER_PROJECT_VARIATION",
+      "FACT_DISTRIBUTED_GENERATION_EVENT",
+      "FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "FACT_ELECTRICITY_NETWORK_SECTION",
+      "FACT_MATERIAL_DOCUMENTS",
+      "FACT_HSE_STATISTICS",
+      "FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "FACT_HALF_HOURLY_USAGE"
+    ],
+    112,
+    176
+  ],
+  "surrogates": [
+    109,
+    6,
+    {
+      "true": 102,
+      "false": 12,
+      "nil": 14
+    },
+    {
+      "\"0\"": 102
+    }
+  ],
+  "history": {
+    "type1": 124,
+    "type2": [
+      "DIM_ELECTRICITY_CONNECTION",
+      "DIM_FIBRE_BOX",
+      "DIM_ICP_VECTOR_HISTORY"
+    ],
+    "view": [
+      "DIMTRADINGPERIOD"
+    ]
+  },
+  "facts_desc": [
+    10,
+    13
+  ],
+  "width": [
+    [
+      "DIM_NETWORK_ASSET",
+      511
+    ],
+    [
+      "DIM_ICP",
+      189
+    ],
+    [
+      "DIM_NETWORK_ASSET_NOTIFICATION",
+      122
+    ]
+  ],
+  "keynames": {
+    "true": 270,
+    "false": 27
+  },
+  "coltests": [
+    0,
+    0,
+    9,
+    9,
+    0
+  ],
+  "tests_enabled": [
+    15,
+    68,
+    583,
+    86,
+    1
+  ],
+  "zerofallback": {
+    "IFNULL:0": 21,
+    "COALESCE:0": 282,
+    "NVL:0": 10
+  },
+  "hash": {
+    "ADX_IDENTITY_PASSWORD_HASH": 1,
+    "HASH_VALUE": 4,
+    "OBJNR_HK": 3,
+    "AD_HASH": 3,
+    "adx_identity_passwordhash": 1
+  },
+  "vault": [
+    "BRIDGE_NETWORK_ASSET_SERIAL_NUMBERS"
+  ],
+  "hvr": [
+    288,
+    278,
+    278,
+    278
+  ],
+  "cdc": [
+    317,
+    394,
+    282,
+    312,
+    {
+      "dynamic table": 134,
+      "view": 114,
+      "table": 69
+    },
+    747,
+    [
+      [
+        "SAP",
+        405
+      ],
+      [
+        "SIEBEL",
+        120
+      ],
+      [
+        "GIS",
+        65
+      ],
+      [
+        "GENTRACK",
+        26
+      ]
+    ]
+  ],
+  "cdc_edges": [
+    561,
+    9,
+    6
+  ],
+  "cdc_detail": [
+    203,
+    317,
+    [
+      286,
+      286,
+      286,
+      286
+    ]
+  ],
+  "fact_load": [
+    [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION",
+      "26",
+      "TRUNCATE TABLE {{ this }}",
+      true
+    ],
+    [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT",
+      "26",
+      "",
+      null
+    ],
+    [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "26",
+      "TRUNCATE TABLE {{this}}",
+      null
+    ],
+    [
+      "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION",
+      "26",
+      "TRUNCATE TABLE {{this}}",
+      null
+    ],
+    [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "26",
+      "",
+      null
+    ],
+    [
+      "CURATED_SAFETY.FACT_HSE_STATISTICS",
+      "26",
+      "",
+      null
+    ],
+    [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "56",
+      "DELETE FROM {{this}}\nWHERE DATE_KEY IN (\n ",
+      null
+    ],
+    [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE",
+      "56",
+      "DELETE FROM {{this}}\nWHERE READING_DATE IN",
+      null
+    ]
+  ],
+  "fact_fact": [
+    "FACT_HALF_HOURLY_USAGE_SUMMARY_MONTH"
+  ],
+  "dp_paths": 61,
+  "cycle": false,
+  "type32views": 28,
+  "review_examples": {
+    "CURATED_DEFAULT.DIM_ICP_REGISTRY_HISTORY": {
+      "description": "Slowly changing dimension type 2 version of ICP dimension for attributes from the Registry. This SCD2 dimension should be joined to fact tables using DIM_ICP_KEY plus effective date range, or ICP_NUMBER plus effective date range. The surrogate key has been deliberately left out to prevent developers joining any fact table to this dimension directly.",
+      "business_keys": [
+        "ICP_NUMBER",
+        "EFFECTIVE_START_DATE"
+      ],
+      "parents": [
+        "TRANSFORM_DEFAULT.TRANSFORM_DIM_ICP_REGISTRY_HISTORY"
+      ],
+      "expressions": [
+        [
+          "EFFECTIVE_START_DATE",
+          "Effective start date of the event",
+          [
+            ""
+          ]
+        ],
+        [
+          "EFFECTIVE_END_DATE",
+          "Effective end date of the event",
+          [
+            ""
+          ]
+        ]
+      ]
+    },
+    "CURATED_SMARTMETER.DIMTRADINGPERIOD": {
+      "description": "",
+      "business_keys": [
+        "TRADINGPERIOD"
+      ],
+      "parents": [
+        "CURATED_DEFAULT.DIM_TRADING_PERIOD"
+      ],
+      "expressions": [
+        [
+          "PRICINGPEAK",
+          "",
+          [
+            "IFF(IS_PRICING_PEAK_PERIOD_FLAG, 1, 0)"
+          ]
+        ]
+      ]
+    },
+    "TRANSFORM_DEFAULT.TRANSFORM_DIM_ICP_REGISTRY_HISTORY_010": {
+      "description": "Combines gas and electricity ICP registry attributes into a single unified ICP registry view with all history.",
+      "business_keys": [
+
+      ],
+      "parents": [
+        "ENRICHED_DEFAULT.ENRICHED_GENTRACK_CURRENT_EMS_INST_STATUS",
+        "ENRICHED_DEFAULT.ENRICHED_GENTRACK_CURRENT_EMS_INST_STATUS_REGISTRY",
+        "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CDC_GAS_ICP",
+        "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CDC_ELECTRICITY_ICP",
+        "TRANSFORM_DEFAULT.TRANSFORM_DIM_ICP_REGISTRY_HISTORY_005"
+      ],
+      "expressions": [
+        [
+          "EFFECTIVE_START_DATE",
+          "Effective start date of the event",
+          [
+            "",
+            ""
+          ]
+        ],
+        [
+          "EFFECTIVE_END_DATE",
+          "Effective end date of the event",
+          [
+            "",
+            ""
+          ]
+        ]
+      ]
+    },
+    "TRANSFORM_CUSTOMER.TRANSFORM_FACT_ELECTRICITY_CONNECTION_UNIT": {
+      "description": "Electricity connection unit fact table transformation combining connection line items from service requests and projects",
+      "business_keys": [
+        "CONNECTION_UNIT_ID"
+      ],
+      "parents": [
+        "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT",
+        "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION",
+        "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_PROFILE",
+        "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_TYPE",
+        "CURATED_CUSTOMER.DIM_SERVICE_REQUEST",
+        "CURATED_DEFAULT.DIM_ICP",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_ASSET",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_SRV_REQ",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_SRV_REQ_X",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_SRV_REQ_XM",
+        "CURATED_CUSTOMER.DIM_CUSTOMER_PROJECT",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_PROJ",
+        "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_PROJ_XM"
+      ],
+      "expressions": [
+        [
+          "DIM_EXPECTED_LIVENING_DATE_KEY",
+          "Role-playing date dimension surrogate key for expected livening date (YYYYMMDD, -1 if null)",
+          [
+            "COALESCE(TO_NUMBER(TO_CHAR(CAST(\"ENRICHED_SIEBEL_CURRENT_S_SRV_REQ_X\".\"X_EST_LIVEN_DT\" AS DATE), 'YYYYMMDD')), 19000101)",
+            "COALESCE(TO_NUMBER(TO_CHAR(CAST(\"ENRICHED_SIEBEL_CURRENT_S_PROJ_XM\".\"ATTRIB_12\" AS DATE), 'YYYYMMDD')), 19000101)"
+          ]
+        ]
+      ]
+    },
+    "TRANSFORM_SMARTMETER.TRANSFORM_FACT_POWER_QUALITY_010": {
+      "description": "Selects power quality readings from ENRICHED_POWER_QUALITY_COMBINED within the incremental load window. The window is bounded by the intellihub_start_date/intellihub_end_date parameters when supplied, otherwise from the current MAX(LATEST_LOAD_TIMESTAMP) in DIM_POWER_QUALITY_FILE up to an open end date; feeds the FACT_POWER_QUALITY build.",
+      "business_keys": [
+
+      ],
+      "parents": [
+        "ENRICHED_SMARTMETER.ENRICHED_POWER_QUALITY"
+      ],
+      "expressions": [
+        [
+          "DIM_TRADING_PERIOD_KEY",
+          "Foreign key to DIM_TRADING_PERIOD.",
+          [
+            "FLOOR((HOUR(\"ENRICHED_POWER_QUALITY\".\"NZST_READING_TIME\") * 60 + MINUTE(\"ENRICHED_POWER_QUALITY\".\"NZST_READING_TIME\")) / 30) + 1"
+          ]
+        ],
+        [
+          "DIM_READING_DATE_KEY",
+          "Foreign key to DIM_DATE.",
+          [
+            "TO_NUMBER(TO_CHAR(\"ENRICHED_POWER_QUALITY\".\"NZST_READING_TIME\", 'YYYYMMDD'))"
+          ]
+        ],
+        [
+          "DIM_READING_UTC_TIME_KEY",
+          "Foreign key to DIM_READING_UTC_TIME.",
+          [
+            "TO_NUMBER(TO_CHAR(\"ENRICHED_POWER_QUALITY\".\"UTC_READING_TIME\", 'HH24MISS'))"
+          ]
+        ],
+        [
+          "DIM_READING_TIME_KEY",
+          "Foreign key to DIM_READING_TIME.",
+          [
+            "TO_NUMBER(TO_CHAR(\"ENRICHED_POWER_QUALITY\".\"NZST_READING_TIME\", 'HH24MISS'))"
+          ]
+        ]
+      ]
+    }
+  },
+  "current": {
+    "1:1:true:false": 183,
+    "1:0:false:false": 76,
+    "1:1:false:false": 4,
+    "2:0:false:true": 1,
+    "2:0:false:false": 3,
+    "1:1:true:true": 125,
+    "2:1:true:true": 2
+  },
+  "transform": [
+    {
+      "table:true": 580,
+      "view:true": 13,
+      "table:false": 2,
+      "view:false": 4
+    },
+    229,
+    138
+  ],
+  "back": {
+    "25": 293,
+    "30": 7,
+    "32": 52,
+    "80": 2,
+    "26": 8,
+    "56": 11
+  },
+  "dim_t": {
+    "false": 70,
+    "true": 223
+  },
+  "products": [
+    218,
+    141,
+    171,
+    {
+      "DP_004": 1,
+      "DP_008_CUSTOMER_EXP": 7,
+      "DP_009": 9,
+      "DP_010": 27,
+      "DP_014_HEALTH_AND_SAFETY": 9
+    },
+    1,
+    82,
+    1
+  ],
+  "ancestry": [
+    [
+      32,
+      23
+    ],
+    [
+      39,
+      6
+    ]
+  ],
+  "legacy": [
+    "DIMENERGYFLOWDIRECTION",
+    "DIMICPREGISTRY",
+    "DIMMETSERVICEELEMENT",
+    "DIMMETSERVICELOCATION",
+    "DIMNETWORKICP",
+    "DIMTRANSFORMER"
+  ],
+  "legacy_names": 14,
+  "views": [
+    [
+      "DIM_CHANGE_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_CURRENT_ELECTRICITY_CONNECTION_PROFILE",
+      [
+        "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_PROFILE"
+      ]
+    ],
+    [
+      "DIM_CUSTOMER_ACTIVITY_ACCOUNT",
+      [
+        "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT"
+      ]
+    ],
+    [
+      "DIM_CUSTOMER_ACTIVITY_COMPLETED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_CUSTOMER_ACTIVITY_CREATED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_MEDICALLY_DEPENDENT_ICP_TRACKING",
+      [
+        "CURATED_DEFAULT.DIM_ICP_VECTOR_HISTORY"
+      ]
+    ],
+    [
+      "DIM_ORDER_ACCOUNT",
+      [
+        "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT"
+      ]
+    ],
+    [
+      "DIM_ORDER_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_SERVICE_REQUEST_ACCOUNT",
+      [
+        "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT"
+      ]
+    ],
+    [
+      "DIM_SERVICE_REQUEST_CLOSED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_SERVICE_REQUEST_CONTACT_ACCOUNT",
+      [
+        "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT"
+      ]
+    ],
+    [
+      "DIM_SERVICE_REQUEST_CREATED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_SERVICE_REQUEST_RESTORED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_CALL_START_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_CALL_START_TIME",
+      [
+        "CURATED_DEFAULT.DIM_TIME_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_HOUR_OF_DAY",
+      [
+        "CURATED_DEFAULT.DIM_TIME_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_INVOICE_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_ISSUED_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_ISSUED_TIME",
+      [
+        "CURATED_DEFAULT.DIM_TIME_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_MEASUREMENT_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_MEASUREMENT_TIME",
+      [
+        "CURATED_DEFAULT.DIM_HOUR_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_READING_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_READING_MONTH",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_READING_TIME",
+      [
+        "CURATED_DEFAULT.DIM_TIME_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_READING_UTC_TIME",
+      [
+        "CURATED_DEFAULT.DIM_TIME_OF_DAY"
+      ]
+    ],
+    [
+      "DIM_REPORTING_MONTH",
+      [
+        "CURATED_DEFAULT.DIM_MONTH"
+      ]
+    ],
+    [
+      "DIM_RESPONSE_DATE",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_DATE_SF",
+      [
+        "CURATED_DEFAULT.DIM_DATE"
+      ]
+    ],
+    [
+      "DIM_READING_DATE",
+      [
+        "CURATED_SMARTMETER.DIM_DATE_SF"
+      ]
+    ]
+  ],
+  "report": {
+    "30": 10,
+    "32": 12,
+    "26": 3
+  },
+  "other": 34,
+  "nonlink": 96,
+  "score": [
+    [
+      "Kimball scorecard: 13 / 20",
+      [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      13
+    ],
+    [
+      "Inmon scorecard: 8 / 20",
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      8
+    ],
+    [
+      "Data Vault scorecard: 6 / 20",
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1
+      ],
+      6
+    ]
+  ],
+  "mapping": [
+    7,
+    720,
+    298,
+    298,
+    {
+      "column_lineage": 248,
+      "exact_key_name_match": 21,
+      "naming_convention": 29
+    },
+    260,
+    110,
+    41,
+    {
+      "CURATED_DEFAULT.DIM_DATE": 35,
+      "CURATED_DEFAULT.DIM_TIME_OF_DAY": 8,
+      "CURATED_CUSTOMER.DIM_SERVICE_REQUEST": 7,
+      "CURATED_DEFAULT.DIM_ICP": 13,
+      "CURATED_DEFAULT.DIM_TRANSFORMER": 2,
+      "CURATED_DEFAULT.DIM_MONTH": 3
+    },
+    4,
+    7
+  ],
+  "corrected_fact_pairs_by_location": {
+    "CURATED_CALLCENTRE.DIM_CALL_QUEUE": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_CALLCENTRE.DIM_CALL_QUEUE_GROUP": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_DEFAULT.DIM_DATE": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG",
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY",
+      "CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT",
+      "CURATED_CUSTOMER.FACT_ORDER_LINE",
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR",
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST",
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "CURATED_DEFAULT.FACT_DISTRIBUTION_FEEDER_LOAD",
+      "CURATED_DEFAULT.FACT_FIBRE_BOX_ALARM",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_HALF_HOURLY_USAGE_SUMMARY_MONTH",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_MEASUREMENT_READING",
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET",
+      "CURATED_DEFAULT.FACT_TAG_READING",
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT",
+      "CURATED_DEFAULT.FACT_ZONE_SUBSTATION_LOAD",
+      "CURATED_SAFETY.FACT_CONTRACTOR_HOURS",
+      "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY",
+      "CURATED_SMARTMETER.FACTDDAFILEAUDIT",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_TRANSFORMER_SUMMARY",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE_SUMMARY_ICP_MONTH",
+      "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS",
+      "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION",
+      "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION_DAILY",
+      "CURATED_SMARTMETER.FACT_NETWORK_CONSUMPTION",
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_DEFAULT.DIM_TIME_OF_DAY": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG",
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR",
+      "CURATED_DEFAULT.FACT_DISTRIBUTION_FEEDER_LOAD",
+      "CURATED_DEFAULT.FACT_FIBRE_BOX_ALARM",
+      "CURATED_DEFAULT.FACT_TAG_READING",
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT",
+      "CURATED_DEFAULT.FACT_ZONE_SUBSTATION_LOAD",
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_CALLCENTRE.DIM_PHONE_NUMBER": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_CALLCENTRE.DIM_PHONE_CALL": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_CALLCENTRE.DIM_CALL_RESOLUTION": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_CALLCENTRE.DIM_CES_COMMENTS": [
+      "CURATED_CALLCENTRE.FACT_CALL_LOG"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACTIVITY": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY"
+    ],
+    "CURATED_CUSTOMER.DIM_SERVICE_REQUEST": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT",
+      "CURATED_CUSTOMER.FACT_ORDER_LINE",
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR",
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY",
+      "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT",
+      "CURATED_CUSTOMER.FACT_ORDER_LINE",
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_PROJECT": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY",
+      "CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACTIVITY_TYPE": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ACTIVITY_STATUS": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY"
+    ],
+    "CURATED_DEFAULT.DIM_ICP": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY",
+      "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT",
+      "CURATED_CUSTOMER.FACT_ORDER_LINE",
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "CURATED_DEFAULT.FACT_FIBRE_BOX_ALARM",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE_SUMMARY_ICP_MONTH",
+      "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS",
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_COMMUNICATION": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION"
+    ],
+    "CURATED_DEFAULT.DIM_TRANSFORMER": [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION",
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION"
+    ],
+    "CURATED_CUSTOMER.DIM_ORDER_PRODUCT": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ORDER_LINE"
+    ],
+    "CURATED_CUSTOMER.DIM_PRICING_ADJUSTMENT": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM"
+    ],
+    "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_QUOTE": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM"
+    ],
+    "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT"
+    ],
+    "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_TYPE": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT"
+    ],
+    "CURATED_CUSTOMER.DIM_ELECTRICITY_CONNECTION_PROFILE": [
+      "CURATED_CUSTOMER.FACT_ELECTRICITY_CONNECTION_UNIT"
+    ],
+    "CURATED_CUSTOMER.DIM_ORDER_STATUS": [
+      "CURATED_CUSTOMER.FACT_ORDER_LINE"
+    ],
+    "CURATED_CUSTOMER.DIM_ORDER_TYPE": [
+      "CURATED_CUSTOMER.FACT_ORDER_LINE"
+    ],
+    "CURATED_CUSTOMER.DIM_TIME_TYPE": [
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR"
+    ],
+    "CURATED_CUSTOMER.DIM_OPERATION_TYPE": [
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR"
+    ],
+    "CURATED_CUSTOMER.DIM_PRELIMINARY_ETR_CATEGORY": [
+      "CURATED_CUSTOMER.FACT_OUTAGE_ETR"
+    ],
+    "CURATED_CUSTOMER.DIM_CUSTOMER_ADDRESS": [
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST"
+    ],
+    "CURATED_DEFAULT.DIM_FINANCIAL_ACCOUNT": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_FINANCIAL_COST_CENTER": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_WORK_CENTER": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_FISCAL_PERIOD": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_PROFIT_CENTER": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_VALUE_TYPE_VERSION": [
+      "CURATED_DEFAULT.FACT_CORRECTIVE_MAINTENANCE_BUDGET",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_EVENT_STATE": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_FUEL_TYPE": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_STANDARD": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_RESERVATION_GENERATING_UNIT": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_CONNECTION_SIZE": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTED_GENERATION_APPLICATION_STATUS": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION"
+    ],
+    "CURATED_DEFAULT.DIM_SUBSTATION": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "CURATED_DEFAULT.FACT_DISTRIBUTION_FEEDER_LOAD",
+      "CURATED_DEFAULT.FACT_ZONE_SUBSTATION_LOAD"
+    ],
+    "CURATED_DEFAULT.DIM_DISTRIBUTION_FEEDER": [
+      "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION",
+      "CURATED_DEFAULT.FACT_DISTRIBUTION_FEEDER_LOAD"
+    ],
+    "CURATED_DEFAULT.DIM_ELECTRICITY_NETWORK_PROTECTION_SECTION": [
+      "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION"
+    ],
+    "CURATED_DEFAULT.DIM_ELECTRICITY_NETWORK_SECTION": [
+      "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION"
+    ],
+    "CURATED_DEFAULT.DIM_FIBRE_BOX": [
+      "CURATED_DEFAULT.FACT_FIBRE_BOX_ALARM"
+    ],
+    "CURATED_DEFAULT.DIM_COMPANY": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_CURRENCY": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_PLANT": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET",
+      "CURATED_DEFAULT.FACT_PROJECT_STOCK"
+    ],
+    "CURATED_DEFAULT.DIM_MATERIAL": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROJECT_STOCK"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_WORK_ORDER": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_ACTIVITY": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE",
+      "CURATED_DEFAULT.FACT_STANDARD"
+    ],
+    "CURATED_DEFAULT.DIM_UNIT_OF_MEASURE": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_WBS_ELEMENT": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET",
+      "CURATED_DEFAULT.FACT_PROJECT_STOCK"
+    ],
+    "CURATED_DEFAULT.DIM_CONTROLLING_DOCUMENT_TYPES": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_CONTROLLING_DOCUMENT_HEADER": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS"
+    ],
+    "CURATED_DEFAULT.DIM_REFERENCE_DOCUMENT": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_PURCHASING_DOCUMENT_HEADER": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_PURCHASING_DOCUMENT_ITEM": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_MAINTENANCE_PURCHASE_ORDER": [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_ACTUALS"
+    ],
+    "CURATED_DEFAULT.DIM_FIXED_ASSET": [
+      "CURATED_DEFAULT.FACT_FIXED_ASSET"
+    ],
+    "CURATED_DEFAULT.DIM_DEPRECIATION_AREA": [
+      "CURATED_DEFAULT.FACT_FIXED_ASSET",
+      "CURATED_DEFAULT.FACT_FIXED_ASSET_REGULATORY"
+    ],
+    "CURATED_DEFAULT.DIM_FIXED_ASSET_REGULATORY": [
+      "CURATED_DEFAULT.FACT_FIXED_ASSET_REGULATORY"
+    ],
+    "CURATED_DEFAULT.DIM_MATERIAL_DOCUMENT": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_MOVEMENT_TYPE": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_STORAGE_LOCATION": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS",
+      "CURATED_DEFAULT.FACT_PROJECT_STOCK"
+    ],
+    "CURATED_DEFAULT.DIM_VENDOR": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_SALES_DOCUMENT_HEADER": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_SALES_DOCUMENT_ITEM": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_DELIVERY_HEADER": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_DELIVERY_ITEM": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_MOVEMENT_REASON": [
+      "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS"
+    ],
+    "CURATED_DEFAULT.DIM_MEASUREMENT_DOCUMENT": [
+      "CURATED_DEFAULT.FACT_MEASUREMENT_READING"
+    ],
+    "CURATED_DEFAULT.DIM_MEASUREMENT_POINT": [
+      "CURATED_DEFAULT.FACT_MEASUREMENT_READING"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET": [
+      "CURATED_DEFAULT.FACT_MEASUREMENT_READING",
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE",
+      "CURATED_DEFAULT.FACT_STANDARD"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_PLAN": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_TYPE": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_PLAN_ITEM": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_PLAN_ITEM_ASSET_LIST": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_PLAN_ITEM_CALL": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_MAINTENANCE_PLAN_TASK": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_WORK_ORDER_ASSET_LIST": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_WORK_ORDER_OPERATIONS": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_NOTIFICATION": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_NETWORK_ASSET_NOTIFICATION_ACTIVITY": [
+      "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE"
+    ],
+    "CURATED_DEFAULT.DIM_FINANCE_ACTIVITY_TYPE": [
+      "CURATED_DEFAULT.FACT_PROFIT_CENTER_BUDGET"
+    ],
+    "CURATED_DEFAULT.DIM_STANDARD": [
+      "CURATED_DEFAULT.FACT_STANDARD"
+    ],
+    "CURATED_DEFAULT.DIM_STANDARD_VALIDATION": [
+      "CURATED_DEFAULT.FACT_STANDARD"
+    ],
+    "CURATED_DEFAULT.DIM_TAG": [
+      "CURATED_DEFAULT.FACT_TAG_READING"
+    ],
+    "CURATED_DEFAULT.DIM_WEATHER_ELEMENT": [
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT"
+    ],
+    "CURATED_DEFAULT.DIM_WEATHER_LOCATION": [
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT"
+    ],
+    "CURATED_DEFAULT.DIM_WEATHER_MEASUREMENT_TYPE": [
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT"
+    ],
+    "CURATED_DEFAULT.DIM_WEATHER_UNIT": [
+      "CURATED_DEFAULT.FACT_WEATHER_MEASUREMENT"
+    ],
+    "CURATED_SAFETY.DIM_CONTRACTOR": [
+      "CURATED_SAFETY.FACT_CONTRACTOR_HOURS",
+      "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY",
+      "CURATED_SAFETY.FACT_HSE_STATISTICS"
+    ],
+    "CURATED_SAFETY.DIM_QUESTION": [
+      "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY"
+    ],
+    "CURATED_SAFETY.DIM_SURVEY_EMAILS": [
+      "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY"
+    ],
+    "CURATED_DEFAULT.DIM_MONTH": [
+      "CURATED_SAFETY.FACT_CONTRACTOR_SURVEY",
+      "CURATED_SAFETY.FACT_HSE_STATISTICS",
+      "CURATED_SMARTMETER.FACT_NETWORK_CONSUMPTION"
+    ],
+    "CURATED_SMARTMETER.DIMMETERDATAPROVIDER": [
+      "CURATED_SMARTMETER.FACTDDAFILEAUDIT",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+    ],
+    "CURATED_SMARTMETER.DIMNETWORKICP": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE",
+      "CURATED_SMARTMETER.FACT_NETWORK_CONSUMPTION"
+    ],
+    "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_TRANSFORMER_SUMMARY",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+    ],
+    "CURATED_SMARTMETER.DIMDDACONTRACT": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+    ],
+    "CURATED_SMARTMETER.DIMDDAFILE": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE",
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+    ],
+    "CURATED_SMARTMETER.DIMTRANSFORMER": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_TRANSFORMER_SUMMARY"
+    ],
+    "CURATED_SMARTMETER.DIMICPREGISTRY": [
+      "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"
+    ],
+    "CURATED_DEFAULT.DIM_TRADING_PERIOD": [
+      "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS",
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_SMARTMETER.DIM_LOOSE_NEUTRAL_DETECTION_FILE": [
+      "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION",
+      "CURATED_SMARTMETER.FACT_LOOSE_NEUTRAL_DETECTION_DAILY"
+    ],
+    "CURATED_DEFAULT.DIM_PRICE_PLAN": [
+      "CURATED_SMARTMETER.FACT_NETWORK_CONSUMPTION"
+    ],
+    "CURATED_DEFAULT.DIM_ELECTRICITY_METER": [
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_SMARTMETER.DIM_POWER_QUALITY_FILE": [
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ],
+    "CURATED_SMARTMETER.DIM_READING_STATUS": [
+      "CURATED_SMARTMETER.FACT_POWER_QUALITY"
+    ]
+  },
+  "revisions": [
+    [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_ACTIVITY.DIM_ICP_KEY",
+      "CURATED_DEFAULT.DIM_DATE",
+      "CURATED_DEFAULT.DIM_ICP"
+    ],
+    [
+      "CURATED_CUSTOMER.FACT_ORDER_LINE.DIM_ICP_KEY",
+      "CURATED_SMARTMETER.DIMNETWORKICP",
+      "CURATED_DEFAULT.DIM_ICP"
+    ],
+    [
+      "CURATED_CUSTOMER.FACT_SERVICE_REQUEST.DIM_ICP_KEY",
+      "CURATED_DEFAULT.DIM_DATE",
+      "CURATED_DEFAULT.DIM_ICP"
+    ],
+    [
+      "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS.OUTAGE_START_TRADING_PERIOD_KEY",
+      "CURATED_SMARTMETER.DIMTRADINGPERIOD",
+      "CURATED_DEFAULT.DIM_TRADING_PERIOD"
+    ],
+    [
+      "CURATED_SMARTMETER.FACT_ICP_ZERO_CONSUMPTION_PERIODS.OUTAGE_END_TRADING_PERIOD_KEY",
+      "CURATED_SMARTMETER.DIMTRADINGPERIOD",
+      "CURATED_DEFAULT.DIM_TRADING_PERIOD"
+    ],
+    [
+      "DP_008_CUSTOMER_EXP.FACT_SALES_ORDER_LINE.DIM_ICP_KEY",
+      "CURATED_SMARTMETER.DIMNETWORKICP",
+      "CURATED_DEFAULT.DIM_ICP"
+    ],
+    [
+      "DP_008_CUSTOMER_EXP.FACT_SERVICE_ORDER_LINE.DIM_ICP_KEY",
+      "CURATED_SMARTMETER.DIMNETWORKICP",
+      "CURATED_DEFAULT.DIM_ICP"
+    ]
+  ],
+  "mapped_nullable": {
+    "true": 270,
+    "false": 28
+  },
+  "calendar": [
+    [
+      "CURATED_CUSTOMER.FACT_CUSTOMER_COMMUNICATION",
+      "false",
+      "SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION",
+      "false",
+      "SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+      "true",
+      "DIM_FISCAL_PERIOD_KEY;SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_FIXED_ASSET",
+      "false",
+      "FISCAL_YEAR;FIXED_ASSET_DEPRECIATION_LIFE_IN_YEARS;FIXED_ASSET_DEPRECIATION_LIFE_IN_PERIODS_COUNT;SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_FIXED_ASSET_REGULATORY",
+      "false",
+      "FISCAL_YEAR;FIXED_ASSET_DEPRECIATION_LIFE_IN_YEARS;FIXED_ASSET_DEPRECIATION_LIFE_IN_PERIODS_COUNT;SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_PROJECT_STOCK",
+      "false",
+      "SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_DEFAULT.FACT_STANDARD",
+      "false",
+      "SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ],
+    [
+      "CURATED_SAFETY.FACT_HSE_STATISTICS",
+      "true",
+      "DIM_REPORTING_MONTH_KEY;SYSTEM_CREATE_DATE;SYSTEM_UPDATE_DATE"
+    ]
+  ]
+}

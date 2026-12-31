@@ -1,0 +1,31 @@
+id,criterion,original,review,reason
+K1,Dimensional presentation,2,2,"127 dimension tables, one dimension view, 43 fact tables and 260 candidate pairs."
+K2,Processes and atomic detail,1,1,Detailed processes and summaries coexist. Three of 25 report-like names are facts; categories overlap. A monthly roll-up is not itself a defect.
+K3,Declared grain,1,1,Explicit examples exist without key flags. No complete set of validated row definitions was demonstrated.
+K4,Calendar,1,1,"35 daily links, two period-only, six without either."
+K5,Surrogate keys,2,2,"109 flags and all 128 business keys support broad adoption. The other 19 have leading key-like names, not 19 proven substitutes."
+K6,Key integrity,1,1,Unknown members are common. Six flagged surrogate keys are marked non-null; 18 nodes have true column-test flags. Neither proves live integrity.
+K7,Conformance and bus matrix,1,1,41 shared dimensions. No explicit bus matrix located. Reuse alone does not prove matching domains.
+K8,History strategy,1,1,Native and effective-dated patterns exist. Requirements and as-of correctness remain unverified.
+K9,Dimension techniques,2,2,"Created/closed service-request dates and a bridge demonstrate techniques. Of 29 DIM-prefixed type-32 objects, 28 are views and DIM_HOUR_OF_DAY is a table. Not all are role-playing."
+K10,Consumer consistency,1,1,"53 direct Enriched readers and 14 legacy-style names. This is a local governance proxy, not a universal Kimball naming rule."
+I1,Subject orientation,1,1,237 Curated nodes have domains; Enriched is largely source-aligned.
+I2,Corporate integration,1,1,"Multi-source entities exist, including ICP. Ancestry is not a test of canonical integration."
+I3,Normalised central warehouse,0,0,No distinct corporate core evident. This is not a formal test of normal forms or external systems.
+I4,Time variance,1,1,Registry history and native Type 2 paths exist. Completeness and effective intervals are not proven.
+I5,Non-volatility,1,0,No demonstrated protected integrated record. CDC labels and mutable staging operations are not adequate evidence either way.
+I6,Dependent marts,1,1,"171 products directly read only Curated or other products, but some indirect paths bypass Curated. Not every product is necessarily a mart."
+I7,Authoritative definitions,1,1,Reuse is evident. Equivalent business meanings and conflict-resolution rules remain unverified.
+I8,Enterprise-first model,0,0,Not demonstrated in this export. A missing Kimball bus matrix is not an Inmon failure.
+I9,Layered flow,1,1,"No declared cycles. The 420 reverse edges use the reviewer's five-layer order, not an Inmon prohibition."
+I10,Governance,1,1,"Classification and retention are extensive. Reference exceptions and enforcement remain open, so partial credit stands for a different reason."
+V1,Hubs,0,0,No systematic business-key-only hub structures identified.
+V2,Links,0,0,No corresponding vault relationship layer identified. Fact keys alone are not links.
+V3,Satellites,0,0,No hub/link-dependent satellite pattern identified. A missing point-in-time helper is not itself disqualifying.
+V4,Independent key generation,0,0,Twelve name matches do not demonstrate a consistent vault key strategy. No assertion that every key uses a sequence.
+V5,Load date and record source,1,1,"Some audit fields exist. The original regex includes file names and capture times, misses RECORDSOURCENAME and does not inspect values."
+V6,Insert-only historical record,1,0,No demonstrated insert-only historical core. CDC fields alone cannot establish immutability.
+V7,Separation of rules,1,1,"Broad source-to-transform separation, but no verified raw-fidelity boundary."
+V8,Shared business identity,0,0,"Evidence of integrated dimensions, not shared vault identities."
+V9,Rebuildable dimensional marts,2,1,Dimensional outputs and 218 product views exist. No complete historical replay or reconciliation shown.
+V10,Automation,1,1,"Fifteen observed categories include source inputs. Reusable templates exist, but are not vault-specific loaders."

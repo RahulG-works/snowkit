@@ -1,0 +1,288 @@
+{
+  "status": "PASS",
+  "generated_at_nz": "2027-01-01T03:20:27+13:00",
+  "csv_logical_row_counts": {
+    "files.csv": 2618,
+    "nodes.csv": 2398,
+    "columns.csv": 85836,
+    "dependencies.csv": 3266,
+    "jobs.csv": 44,
+    "subgraphs.csv": 89,
+    "environments.csv": 5,
+    "storage_locations.csv": 53,
+    "node_types.csv": 15,
+    "packages.csv": 4,
+    "workflows.csv": 13,
+    "external_dependencies.csv": 0,
+    "quality_review.csv": 1726,
+    "job_selector_issues.csv": 13,
+    "sql_text_references.csv": 2155,
+    "no_link_references.csv": 254,
+    "no_link_targets.csv": 183
+  },
+  "check_count": 42,
+  "passed_count": 42,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "logical CSV row count: files.csv",
+      "status": "PASS",
+      "expected": 2618,
+      "actual": 2618
+    },
+    {
+      "name": "logical CSV row count: nodes.csv",
+      "status": "PASS",
+      "expected": 2398,
+      "actual": 2398
+    },
+    {
+      "name": "logical CSV row count: columns.csv",
+      "status": "PASS",
+      "expected": 85836,
+      "actual": 85836
+    },
+    {
+      "name": "logical CSV row count: dependencies.csv",
+      "status": "PASS",
+      "expected": 3266,
+      "actual": 3266
+    },
+    {
+      "name": "logical CSV row count: jobs.csv",
+      "status": "PASS",
+      "expected": 44,
+      "actual": 44
+    },
+    {
+      "name": "logical CSV row count: subgraphs.csv",
+      "status": "PASS",
+      "expected": 89,
+      "actual": 89
+    },
+    {
+      "name": "logical CSV row count: environments.csv",
+      "status": "PASS",
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "name": "logical CSV row count: storage_locations.csv",
+      "status": "PASS",
+      "expected": 53,
+      "actual": 53
+    },
+    {
+      "name": "logical CSV row count: node_types.csv",
+      "status": "PASS",
+      "expected": 15,
+      "actual": 15
+    },
+    {
+      "name": "logical CSV row count: packages.csv",
+      "status": "PASS",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "name": "logical CSV row count: workflows.csv",
+      "status": "PASS",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "name": "logical CSV row count: external_dependencies.csv",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "logical CSV row count: quality_review.csv",
+      "status": "PASS",
+      "expected": 1726,
+      "actual": 1726
+    },
+    {
+      "name": "logical CSV row count: job_selector_issues.csv",
+      "status": "PASS",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "name": "logical CSV row count: sql_text_references.csv",
+      "status": "PASS",
+      "expected": 2155,
+      "actual": 2155
+    },
+    {
+      "name": "logical CSV row count: no_link_references.csv",
+      "status": "PASS",
+      "expected": 254,
+      "actual": 254
+    },
+    {
+      "name": "logical CSV row count: no_link_targets.csv",
+      "status": "PASS",
+      "expected": 183,
+      "actual": 183
+    },
+    {
+      "name": "unique node location/name pairs",
+      "status": "PASS",
+      "expected": 2398,
+      "actual": 2398
+    },
+    {
+      "name": "unique node IDs",
+      "status": "PASS",
+      "expected": 2398,
+      "actual": 2398
+    },
+    {
+      "name": "SQL node count",
+      "status": "PASS",
+      "expected": 2005,
+      "actual": 2005
+    },
+    {
+      "name": "source-input node count",
+      "status": "PASS",
+      "expected": 393,
+      "actual": 393
+    },
+    {
+      "name": "nodes using disabled node types",
+      "status": "PASS",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "deploy-disabled nodes",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "masking-policy tagged-column references",
+      "status": "PASS",
+      "expected": 106,
+      "actual": 106
+    },
+    {
+      "name": "named masking-policy tagged-column references",
+      "status": "PASS",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "name": "active column-level tested columns",
+      "status": "PASS",
+      "expected": 23,
+      "actual": 23
+    },
+    {
+      "name": "active column-level test assertions",
+      "status": "PASS",
+      "expected": 28,
+      "actual": 28
+    },
+    {
+      "name": "columns with non-whitespace transforms",
+      "status": "PASS",
+      "expected": 23847,
+      "actual": 23847
+    },
+    {
+      "name": "raw metadata dependency references",
+      "status": "PASS",
+      "expected": 3389,
+      "actual": 3389
+    },
+    {
+      "name": "unique metadata dependency edges",
+      "status": "PASS",
+      "expected": 3266,
+      "actual": 3266
+    },
+    {
+      "name": "metadata dependencies resolve to exported nodes",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "unresolved literal job selectors",
+      "status": "PASS",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "name": "jobs with unresolved literal selectors",
+      "status": "PASS",
+      "expected": 7,
+      "actual": 7
+    },
+    {
+      "name": "unresolved SQL ref() distinct targets",
+      "status": "PASS",
+      "expected": 13,
+      "actual": 13
+    },
+    {
+      "name": "unresolved SQL ref() occurrences",
+      "status": "PASS",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "name": "structured noLinkRefs not modeled in export: unique targets",
+      "status": "PASS",
+      "expected": 14,
+      "actual": 14
+    },
+    {
+      "name": "structured noLinkRefs not modeled in export: consumer/target pairs",
+      "status": "PASS",
+      "expected": 17,
+      "actual": 17
+    },
+    {
+      "name": "inventory file sizes and SHA-256 hashes",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "source ZIP SHA-256",
+      "status": "PASS",
+      "expected": "279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797",
+      "actual": "279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797"
+    },
+    {
+      "name": "source ZIP integrity test exit status",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "archive entries",
+      "status": "PASS",
+      "expected": 2652,
+      "actual": 2652
+    },
+    {
+      "name": "archive directory entries",
+      "status": "PASS",
+      "expected": 34,
+      "actual": 34
+    }
+  ],
+  "file_errors": [
+
+  ],
+  "zip_integrity_tail": [
+    "testing: mdp-coalesce-repo-main/subgraphs/zzzzDevMS-140-94.yml   OK",
+    "testing: mdp-coalesce-repo-main/subgraphs/zzzzDevMS-300-96.yml   OK",
+    "No errors detected in compressed data of mdp-coalesce-repo-main.zip."
+  ]
+}
