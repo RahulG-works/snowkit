@@ -16,17 +16,17 @@ This guide turns the findings of the remediation packs (01 to 05) into rules for
 | Item | Count | Why it matters |
 | --- | --- | --- |
 | Nodes | 2,398 | 393 sources and 2,005 built objects |
-| Tables loaded by a run | 1,106 | These are the assets Dagster has to materialise |
-| Views | 633 | The standard view template has an empty run step; views are created at deploy time |
+| Tables loaded by a run | 1,103 | These are the assets Dagster has to materialise. Three more nodes are configured as tables, but their SQL creates views |
+| Views | 636 | The standard view template has an empty run step; views are created at deploy time |
 | Dynamic tables | 265 | Snowflake refreshes them; the template's run step issues `ALTER DYNAMIC TABLE ... REFRESH` |
 | Dependency edges in the graph | 3,266 | No cycles |
 | Edges from Curated dimensions and dimension views into Transform nodes | 336 | The "dimensions before fact transforms" ordering; 293 come from dimension tables |
 | `ref_no_link` references | 103 in 96 nodes | Invisible to the Coalesce graph; classified below |
-| Nodes with pre-SQL or post-SQL statements | 114 and 84 | DELETE, UPDATE, MERGE and TRUNCATE outside the template |
+| Nodes with pre-SQL or post-SQL statements | 118 and 84 | DELETE, UPDATE, MERGE and TRUNCATE outside the template |
 | Nodes that read run-time parameters | 133 | `force_reload`, `loadType`, SAP filters and others |
 | Jobs | 44 | Defined only by selectors; no cron schedules are in the export |
-| Nodes selected by more than one job | 341 | 174 of them are loaded tables; the most shared node is in 5 jobs |
-| Built nodes selected by no job | 357 | 260 views, 56 dynamic tables and 41 tables |
+| Nodes selected by more than one job | 341 | 173 of them are loaded tables; the most shared node is in 5 jobs |
+| Built nodes selected by no job | 357 | 261 views, 56 dynamic tables and 40 tables |
 | Data Product nodes that read Enriched directly | 53 | They bypass Curated, so Curated checks do not protect them |
 | Subgraphs | 87 with members | A node belongs to up to 13 subgraphs; 417 nodes belong to none |
 | Environments | 5 | PROD, PREPROD, TEST, INTEGRATION and one ephemeral slot; mappings differ only by database prefix |
@@ -56,7 +56,7 @@ Node-level keys, executed in groups. The alternatives fail on the export's own n
 | --- | --- |
 | One asset per Coalesce job | 341 nodes are selected by more than one job, and an asset key can have only one definition. Lineage and checks would also stop at the job. |
 | One asset per subgraph | Nodes belong to up to 13 subgraphs and 417 belong to none. |
-| One Coalesce run per node | 1,106 run calls per full refresh; this multiplies API calls and concurrent runs. Your notes record scheduler 409 responses under concurrent runs, so confirm the limit first. |
+| One Coalesce run per node | 1,103 run calls per full refresh; this multiplies API calls and concurrent runs. Your notes record scheduler 409 responses under concurrent runs, so confirm the limit first. |
 
 - Phase 1a: one subsettable multi-asset that covers every runnable node. Each Dagster job selects a subset, and the function turns the selected keys into one Coalesce run. Dagster documents multi-asset decorators and factory methods as the patterns for wrapping an external tool (https://docs.dagster.io/integrations/guides/integration-approaches).
 - Phase 1b: split that multi-asset into stages. A blocking check can only stop steps that come after it, so a dimension check cannot stop a fact load that runs inside the same Coalesce call.
@@ -65,7 +65,7 @@ Node-level keys, executed in groups. The alternatives fail on the export's own n
 ### 3. Sources, views and dynamic tables
 
 - Declare the 393 sources as external assets with `AssetSpec`; Dagster documents this for tables that already exist in Snowflake (https://docs.dagster.io/integrations/libraries/snowflake/using-snowflake-with-dagster-io-managers). In the test, an upstream selection such as `+key:"..."` did not return external assets, which is the behaviour you want: Dagster never tries to load them.
-- Views (633): nothing runs at refresh for the standard view type. Keep them as assets for lineage, and let the Coalesce deploy keep creating them. The 64 data-security-package views use a package node type whose templates were not inspected.
+- Views (636): nothing runs at refresh for the standard view type. This includes `DIM_HOUR_OF_DAY`, `ENRICHED_HVSPEC_CURRENT_ASSET` and `STAGE_EIEP3_DETAIL_DATA_QUALITY_SUMMARY`, which are configured as tables but created as views. Keep them as assets for lineage, and let the Coalesce deploy keep creating them. The 64 data-security-package views use a package node type whose templates were not inspected.
 - Dynamic tables (265): Snowflake owns the refresh. Observe freshness rather than materialise. 56 of them are in no job and refresh on their own lag; the other 209 are selected by jobs today, so keep them in the Coalesce run in phase 1.
 
 ### 4. Dependencies
@@ -85,13 +85,13 @@ Node-level keys, executed in groups. The alternatives fail on the export's own n
 
 ### 5. Stateful nodes and reruns
 
-564 nodes are flagged `rerun_review_needed` in `node_migration_inventory.csv` (539 of the 1,106 loaded tables). Reasons, which overlap:
+565 nodes are flagged `rerun_review_needed` in `node_migration_inventory.csv` (539 of the 1,103 loaded tables). Reasons, which overlap:
 
 | Reason | Nodes |
 | --- | --- |
 | Persistent stage (merge with history) | 235 |
 | Reads run-time parameters | 133 |
-| Pre-SQL with statements | 114 |
+| Pre-SQL with statements | 118 |
 | File load through COPY INTO | 111 |
 | Post-SQL with statements | 84 |
 | Reads an object it feeds (prior state) | 64 |
@@ -127,8 +127,8 @@ Node-level keys, executed in groups. The alternatives fail on the export's own n
 
 - Three traps found while testing: a tag filter without a value does not match a tag whose value is `true`; the include part needs brackets before `and not`; and a trailing `OR` in a selector is invalid in Dagster.
 - Clean up before translating: 13 selector terms in 7 jobs match no node (including references to locations `BI_CORE` and `BI_SMARTMETER`), one selector ends with a dangling `OR`, and two jobs mix `AND` and `OR` without brackets. Confirm the intended precedence for those two in Coalesce.
-- 41 loaded tables are in no job. Find out how they are refreshed (ad hoc runs, API selectors, or not at all) before deciding whether they need a schedule. The seven Curated ones are `DIM_CUSTOMER`, `DIM_HOUR_OF_DAY`, `DIM_SALES_DOCUMENT_SCHEDULE_LINE`, `DIM_TRADING_PERIOD`, `DIM_TRANSFER_ORDER`, `DIM_TRANSFER_ORDER_ITEM` and `DIM_VENDOR_PURCHASING`.
-- 174 loaded tables are in more than one job. Two Dagster jobs can load the same table at the same time; add a concurrency limit per asset or schedule the overlapping jobs apart.
+- 40 loaded tables are in no job. Find out how they are refreshed (ad hoc runs, API selectors, or not at all) before deciding whether they need a schedule. The six Curated ones are `DIM_CUSTOMER`, `DIM_SALES_DOCUMENT_SCHEDULE_LINE`, `DIM_TRADING_PERIOD`, `DIM_TRANSFER_ORDER`, `DIM_TRANSFER_ORDER_ITEM` and `DIM_VENDOR_PURCHASING`.
+- 173 loaded tables are in more than one job. Two Dagster jobs can load the same table at the same time; add a concurrency limit per asset or schedule the overlapping jobs apart.
 
 ### 8. Schedules in New Zealand time
 
@@ -228,7 +228,7 @@ Points to settle when building it:
 - [ ] Export the real schedules, with time zone, from the Coalesce scheduler.
 - [ ] Collect run-time parameter values per environment and per job.
 - [ ] Clean the 13 stale selector terms, the dangling `OR`, and confirm precedence for the two mixed `AND`/`OR` jobs.
-- [ ] Decide how the 41 tables in no job are refreshed.
+- [ ] Decide how the 40 tables in no job are refreshed.
 - [ ] Confirm Coalesce API limits: concurrent runs, selector length, rate limits.
 
 ### Building phase 1
