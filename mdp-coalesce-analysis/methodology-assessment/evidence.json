@@ -1,0 +1,467 @@
+{
+  "nodes_by_layer": {
+    "Raw": 514,
+    "Enriched": 806,
+    "Transform": 614,
+    "Curated": 238,
+    "DataProduct": 226
+  },
+  "types_by_layer": {
+    "Raw": {
+      "Source/": 393,
+      "76/table": 111,
+      "30/table": 9,
+      "base-node-types-134:::204/table": 1
+    },
+    "Enriched": {
+      "32/view": 344,
+      "80/dynamic table": 259,
+      "30/table": 202,
+      "32/table": 1
+    },
+    "Transform": {
+      "31/table": 582,
+      "31/view": 17,
+      "32/view": 7,
+      "30/table": 4,
+      "55/table": 1,
+      "external-data-package-120:::302/table": 1,
+      "32/table": 1,
+      "33/table": 1
+    },
+    "Curated": {
+      "25/table": 127,
+      "32/view": 46,
+      "26/table": 41,
+      "30/table": 18,
+      "56/table": 2,
+      "80/dynamic table": 1,
+      "32/table": 1,
+      "external-data-package-120:::302/table": 1,
+      "25/view": 1
+    },
+    "DataProduct": {
+      "32/view": 154,
+      "data-security-package:::455/view": 64,
+      "80/dynamic table": 5,
+      "30/table": 2,
+      "snowflake-cortex-300:::499/cortex search service": 1
+    }
+  },
+  "dv_named_nodes": 1,
+  "dv_named_list": [
+    "CURATED_DEFAULT.BRIDGE_NETWORK_ASSET_SERIAL_NUMBERS"
+  ],
+  "hash_columns": 12,
+  "hash_column_nodes": [
+    "ENRICHED_DEFAULT.ENRICHED_POWAPLANNER_CURRENT_CONTACTS",
+    "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CDC_ELECTRICITY_ICP",
+    "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CDC_GAS_ICP",
+    "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CURRENT_ELECTRICITY_ICP",
+    "ENRICHED_DEFAULT.ENRICHED_REGISTRY_CURRENT_GAS_ICP",
+    "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_COEP",
+    "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_LFB1",
+    "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_COEP",
+    "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_LFB1",
+    "RAW_POWAPLANNER.CONTACTS",
+    "RAW_SAP.COEP",
+    "RAW_SAP.LFB1"
+  ],
+  "hashdetails_columns": 2,
+  "record_source_col_nodes_pct": {
+    "Raw": 1.8,
+    "Enriched": 3.3,
+    "Transform": 6.7,
+    "Curated": 7.1,
+    "DataProduct": 8.4
+  },
+  "load_date_col_nodes_pct": {
+    "Raw": 82.3,
+    "Enriched": 22.2,
+    "Transform": 42.2,
+    "Curated": 85.3,
+    "DataProduct": 61.9
+  },
+  "hvr_cdc_nodes": {
+    "Raw": 291,
+    "Enriched": 317,
+    "Transform": 0,
+    "Curated": 0,
+    "DataProduct": 0
+  },
+  "hvr_columns_sample": {
+    "HVR_CHANGE_TIME": 288,
+    "HVR_CHANGE_SEQUENCE": 279,
+    "HVR_CHANGE_OP": 278,
+    "HVR_IS_DELETED": 16
+  },
+  "soft_delete_col_nodes": {
+    "Raw": 27,
+    "Enriched": 598,
+    "Transform": 24,
+    "Curated": 50,
+    "DataProduct": 35
+  },
+  "change_tracking_nodes": {
+    "Raw": 0,
+    "Enriched": 4,
+    "Transform": 0,
+    "Curated": 3,
+    "DataProduct": 0
+  },
+  "system_version_nodes": {
+    "Raw": 0,
+    "Enriched": 18,
+    "Transform": 0,
+    "Curated": 4,
+    "DataProduct": 0
+  },
+  "effective_date_col_nodes": {
+    "Raw": 4,
+    "Enriched": 34,
+    "Transform": 15,
+    "Curated": 7,
+    "DataProduct": 4
+  },
+  "bk_flagged_nodes": {
+    "Raw": 5,
+    "Enriched": 112,
+    "Transform": 40,
+    "Curated": 176,
+    "DataProduct": 3
+  },
+  "enriched_persistent_stage": 202,
+  "enriched_ps_with_bk": 108,
+  "enriched_ps_with_change_tracking": 3,
+  "enriched_single_source_pct": 92.7,
+  "enriched_name_prefixes": {
+    "ENRICHED_SAP": 405,
+    "ENRICHED_SIEBEL": 120,
+    "ENRICHED_GIS": 65,
+    "ENRICHED_GENTRACK": 26,
+    "ENRICHED_HVSPEC": 20,
+    "ENRICHED_SAFETY": 17,
+    "ENRICHED_POWAPLANNER": 16,
+    "ENRICHED_CDC": 13,
+    "ENRICHED_CCR": 12,
+    "ENRICHED_CURRENT": 11,
+    "ENRICHED_TELNET": 10,
+    "ENRICHED_S3": 9
+  },
+  "config_keys_enriched_ps": {
+    "columnTaggingTabular": 202,
+    "dataClassification": 202,
+    "dataDomain": 202,
+    "dataRetentionPolicy": 201,
+    "postSQL": 200,
+    "preSQL": 200,
+    "testsEnabled": 151,
+    "selectDistinct": 149,
+    "groupByAll": 142,
+    "truncateBefore": 141,
+    "insertStrategy": 138,
+    "orderby": 92,
+    "orderbycolumn": 77,
+    "warehouseName": 50,
+    "clusterKey": 50,
+    "clusterKeyConfig": 50,
+    "clusterKeyConfigExpressions": 50,
+    "clusterKeyExpressions": 50,
+    "cpygrants": 50,
+    "downstreamOption": 50,
+    "initialize": 50,
+    "lagSpecification": 50,
+    "recordVersioning": 50,
+    "refresh_mode": 50,
+    "fileFormatType": 1
+  },
+  "transform_named_for_dim": 229,
+  "transform_named_for_fact": 138,
+  "transform_other": 247,
+  "transform_types": {
+    "31/table": 582,
+    "32/view": 7,
+    "external-data-package-120:::302/table": 1,
+    "32/table": 1,
+    "33/table": 1,
+    "30/table": 4,
+    "31/view": 17,
+    "55/table": 1
+  },
+  "dim_mat": {
+    "table": 127,
+    "view": 1
+  },
+  "fact_mat": {
+    "table": 43
+  },
+  "dims_with_flagged_sk": 109,
+  "dims_with_bk": 128,
+  "dims_with_change_tracking": [
+    "DIM_ELECTRICITY_CONNECTION",
+    "DIM_FIBRE_BOX",
+    "DIM_ICP_VECTOR_HISTORY"
+  ],
+  "dims_with_system_version_cols": [
+    "DIM_ELECTRICITY_CONNECTION",
+    "DIM_FIBRE_BOX",
+    "DIM_ICP_VECTOR_HISTORY",
+    "DIM_NETWORK_ASSET_CHARACTERISTICS"
+  ],
+  "dims_with_create_update_audit": 116,
+  "facts_with_create_audit": 40,
+  "dim_config_zero_key": {
+    "true": 102,
+    "false": 12,
+    "nil": 14
+  },
+  "dim_cfg_keys": {
+    "columnTaggingTabular": 128,
+    "dataClassification": 128,
+    "dataDomain": 128,
+    "dataRetentionPolicy": 128,
+    "testsEnabled": 127,
+    "preSQL": 127,
+    "postSQL": 127,
+    "insertZeroKeyStr": 114,
+    "insertZeroKey": 114,
+    "insertZeroKeyBol": 114,
+    "insertZeroKeyDate": 114,
+    "insertZeroKeySurrogateKey": 114,
+    "insertZeroKeyTimestamp": 114,
+    "insertZeroKeyAdvanced": 112,
+    "customZeroKeyValues": 111,
+    "selectDistinct": 93,
+    "groupByAll": 92,
+    "truncateBefore": 92,
+    "orderby": 92,
+    "insertStrategy": 92,
+    "orderbycolumn": 91,
+    "dataRetentionType": 1
+  },
+  "fact_cfg_keys": {
+    "columnTaggingTabular": 43,
+    "dataClassification": 43,
+    "dataDomain": 43,
+    "dataRetentionPolicy": 43,
+    "postSQL": 43,
+    "preSQL": 43,
+    "testsEnabled": 43,
+    "truncateBefore": 4,
+    "insertStrategy": 4,
+    "selectDistinct": 4,
+    "insertZeroKey": 3,
+    "insertZeroKeyAdvanced": 3,
+    "orderby": 3,
+    "orderbycolumn": 3,
+    "groupByAll": 3,
+    "customZeroKeyValues": 3,
+    "sortDataOnLoad": 2,
+    "incrementalLoadColumn": 2,
+    "loadHistoryTableLocation": 2,
+    "loadType": 2,
+    "setIncrementalLoadOptions": 2,
+    "sortBy": 2,
+    "bucketBy": 2,
+    "dedicatedLoadHistoryTable": 2,
+    "groupCount": 2,
+    "groupIncremental": 2,
+    "groupingType": 2,
+    "insertZeroKeyDate": 1,
+    "insertZeroKeyStr": 1,
+    "insertZeroKeySurrogateKey": 1
+  },
+  "dims_with_description": 118,
+  "facts_with_description": 43,
+  "dim_cols_described_pct": 92.3,
+  "fact_cols_described_pct": 97.8,
+  "fact_desc_mentions_grain": 10,
+  "curated_dim_named_views": [
+    "DIM_CHANGE_DATE",
+    "DIM_CURRENT_ELECTRICITY_CONNECTION_PROFILE",
+    "DIM_CUSTOMER_ACTIVITY_ACCOUNT",
+    "DIM_CUSTOMER_ACTIVITY_COMPLETED_DATE",
+    "DIM_CUSTOMER_ACTIVITY_CREATED_DATE",
+    "DIM_MEDICALLY_DEPENDENT_ICP_TRACKING",
+    "DIM_ORDER_ACCOUNT",
+    "DIM_ORDER_DATE",
+    "DIM_SERVICE_REQUEST_ACCOUNT",
+    "DIM_SERVICE_REQUEST_CLOSED_DATE",
+    "DIM_SERVICE_REQUEST_CONTACT_ACCOUNT",
+    "DIM_SERVICE_REQUEST_CREATED_DATE",
+    "DIM_SERVICE_REQUEST_RESTORED_DATE",
+    "DIM_CALL_START_DATE",
+    "DIM_CALL_START_TIME",
+    "DIM_HOUR_OF_DAY",
+    "DIM_INVOICE_DATE",
+    "DIM_ISSUED_DATE",
+    "DIM_ISSUED_TIME",
+    "DIM_MEASUREMENT_DATE",
+    "DIM_MEASUREMENT_TIME",
+    "DIM_READING_DATE",
+    "DIM_READING_MONTH",
+    "DIM_READING_TIME",
+    "DIM_READING_UTC_TIME",
+    "DIM_REPORTING_MONTH",
+    "DIM_RESPONSE_DATE",
+    "DIM_DATE_SF",
+    "DIM_READING_DATE"
+  ],
+  "curated_fact_named_views": [
+    "FACTHALFHOURLYESTIMATEDUSAGE",
+    "FACTHALFHOURLYTRANSFORMERSUMMARY",
+    "FACTHALFHOURLYUSAGE"
+  ],
+  "curated_other_nonstar": 34,
+  "curated_report_named": 25,
+  "facts_reading_facts_directly": [
+    "FACT_HALF_HOURLY_USAGE_SUMMARY_MONTH"
+  ],
+  "dims_reading_facts_directly": [
+
+  ],
+  "dims_reading_dims_directly": [
+    "DIM_ICP_VECTOR_HISTORY",
+    "DIM_MONTH",
+    "DIMTRADINGPERIOD"
+  ],
+  "facts_measure_stats": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    14,
+    15,
+    15,
+    30,
+    33
+  ],
+  "facts_without_numeric_measure": [
+    "FACT_WEATHER_MEASUREMENT",
+    "FACT_HSE_STATISTICS",
+    "FACT_HALF_HOURLY_ESTIMATED_USAGE",
+    "FACT_HALF_HOURLY_USAGE",
+    "FACT_NETWORK_CONSUMPTION"
+  ],
+  "fact_names_snapshot_summary": [
+    "FACT_HALF_HOURLY_USAGE_SUMMARY_MONTH",
+    "FACT_PROJECT_STOCK",
+    "FACT_HALF_HOURLY_TRANSFORMER_SUMMARY",
+    "FACT_HALF_HOURLY_USAGE_SUMMARY_ICP_MONTH",
+    "FACT_LOOSE_NEUTRAL_DETECTION_DAILY"
+  ],
+  "coalesce_zero_key_transforms": 313,
+  "ref_no_link_nodes": 96,
+  "nodes_with_active_column_tests": {
+    "Raw": 0,
+    "Enriched": 0,
+    "Transform": 9,
+    "Curated": 9,
+    "DataProduct": 0
+  },
+  "nodes_with_node_tests": {
+    "Raw": 15,
+    "Enriched": 68,
+    "Transform": 583,
+    "Curated": 86,
+    "DataProduct": 1
+  },
+  "nullable_false_cols_pct": {
+    "Raw": 27.8,
+    "Enriched": 39.2,
+    "Transform": 5.9,
+    "Curated": 10.5,
+    "DataProduct": 6.0
+  },
+  "dim_sk_not_null": 6,
+  "dp_named_dim": 111,
+  "dp_named_fact": 30,
+  "dp_other": 85,
+  "dp_direct_from_layer": {
+    "Curated": 201,
+    "DataProduct": 40,
+    "Enriched": 82,
+    "Raw": 1
+  },
+  "dp_mat": {
+    "view": 218,
+    "table": 2,
+    "cortex search service": 1,
+    "dynamic table": 5
+  },
+  "classification_pct": {
+    "Raw": 23.3,
+    "Enriched": 100.0,
+    "Transform": 5.5,
+    "Curated": 99.6,
+    "DataProduct": 71.2
+  },
+  "domain_values_curated": {
+    "Customer": 48,
+    "Electricity": 175,
+    "Digital": 4,
+    "Electricity - Data": 3,
+    "": 1,
+    "Policy Insights Regulations & Sustainability": 2,
+    "Legal & Assurance": 2,
+    "Electricity - Operate and Maintain": 3
+  },
+  "retention_values_curated": {
+    "": 238
+  },
+  "node_desc_pct": {
+    "Raw": 17.5,
+    "Enriched": 96.2,
+    "Transform": 97.9,
+    "Curated": 95.4,
+    "DataProduct": 98.2
+  },
+  "dims_multi_source": 32,
+  "facts_multi_source": 39,
+  "dims_used_by_facts_in_2plus_locations": [
+    "DIM_DATE (5 locations, 35 facts)",
+    "DIM_TIME_OF_DAY (4 locations, 8 facts)",
+    "DIM_SERVICE_REQUEST (2 locations, 7 facts)",
+    "DIM_ICP (3 locations, 10 facts)",
+    "DIM_TRANSFORMER (2 locations, 2 facts)",
+    "DIMNETWORKICP (2 locations, 4 facts)",
+    "DIM_MONTH (2 locations, 3 facts)"
+  ],
+  "dims_used_by_2plus_facts": 40,
+  "dims_used_by_exactly_1_fact": 71,
+  "facts_with_date_or_month_dim": 37
+}

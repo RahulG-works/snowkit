@@ -1,0 +1,16 @@
+id,name,capitalized,short,plural,disabled,template_count,template_bytes,path
+76,Copy Into,Copy of COPY INTO WITH FULL LOAD OPTION,'COPY',Copy Into,false,2,50148,nodeTypes/CopyInto-76
+25,Dimension,Dimension - With Geometry,DIM,Dimensions,false,2,40805,nodeTypes/Dimension-25
+Dimension,Dimension,Dimension,DIM,Dimensions,true,2,17316,nodeTypes/Dimension-Dimension
+80,Dynamic Table Work,Dynamic Table Work,DT_WRK,Dynamic Tables,false,2,54929,nodeTypes/DynamicTableWork-80
+26,Fact,Fact,FACT,Facts,false,2,14133,nodeTypes/Fact-26
+Fact,Fact,Fact,FCT,Facts,true,2,7331,nodeTypes/Fact-Fact
+56,Fact - Looped Load,Fact - Looped Load,FACT,Facts,false,2,35582,nodeTypes/Fact-LoopedLoad-56
+30,Persistent Stage,Persistent Stage,plural: Persistent Stages,Persistent Stages,false,2,35752,nodeTypes/PersistentStage-30
+persistentStage,Persistent Stage,Persistent Stage,PSTG,Persistent Stages,true,2,17760,nodeTypes/PersistentStage-persistentStage
+Stage,Stage,Stage,STG,Stages,true,2,5296,nodeTypes/Stage-Stage
+31,Transform,Transform,TRANSFORM,Transformations,false,2,8368,nodeTypes/Transform-31
+33,Transform - Date,Transform Date,TRANSFORM_DATE,Dates,true,2,6168,nodeTypes/Transform-Date-33
+55,Transform - Looped Load,Transform - Looped Load,TRANSFORM,Transformations,true,2,30244,nodeTypes/Transform-LoopedLoad-55
+32,View,View,tagColor: '#C4C4C4',Views,false,2,3426,nodeTypes/View-32
+View,View,View,V,Views,true,2,2047,nodeTypes/View-View

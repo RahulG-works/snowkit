@@ -1,0 +1,2069 @@
+{
+  "archive": {
+    "file_count": 2618,
+    "directory_count": 34,
+    "archive_entry_count": 2652,
+    "bytes": 56174804,
+    "zip_bytes": 8974296,
+    "zip_sha256": "279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797",
+    "file_count_by_top_level": {
+      "(root)": 6,
+      ".github": 25,
+      ".snowflake": 1,
+      "environments": 5,
+      "jobs": 44,
+      "macros": 1,
+      "nodeTypes": 45,
+      "nodes": 2398,
+      "packages": 4,
+      "subgraphs": 89
+    },
+    "file_count_by_extension": {
+      ".yml": 2575,
+      ".j2": 30,
+      ".py": 6,
+      ".md": 4,
+      "(none)": 3
+    },
+    "bytes_by_top_level": {
+      "nodes": 55434692,
+      "nodeTypes": 329305,
+      ".github": 194310,
+      "subgraphs": 136362,
+      "jobs": 38114,
+      "environments": 21669,
+      "macros": 10889,
+      ".snowflake": 4426,
+      "packages": 2900,
+      "(root)": 2137
+    }
+  },
+  "project": {
+    "id": "acb1f617-ce3c-4c59-b172-1db3052f10bf",
+    "file_version": 3,
+    "default_storage_mapping": "TRANSFORM_CORE",
+    "node_count": 2398,
+    "job_count": 44,
+    "subgraph_count": 89,
+    "node_type_definition_count": 15,
+    "package_count": 4,
+    "environment_count": 5,
+    "storage_location_count": 53,
+    "workflow_count": 13,
+    "macro_count": 9,
+    "macro_names": [
+      "ref_raw",
+      "ref_no_link_raw",
+      "sap_simplename",
+      "dt_colcict",
+      "dt_partition_by",
+      "dt_order_by_col",
+      "dt_order_by_col_int",
+      "dt_dimensionHistoryPk",
+      "bnt_get_clause"
+    ],
+    "readme_bytes": 25,
+    "codeowners": [
+      "*       @VectorLimited/BI-Admin"
+    ]
+  },
+  "nodes": {
+    "by_operation_type": {
+      "sql": 2005,
+      "sourceInput": 393
+    },
+    "by_node_type": {
+      "Transform": 599,
+      "View": 554,
+      "Source Input": 393,
+      "Dynamic Table Work": 265,
+      "Persistent Stage": 235,
+      "Dimension": 128,
+      "Copy Into": 111,
+      "data-security-package type 455": 64,
+      "Fact": 41,
+      "Fact - Looped Load": 2,
+      "external-data-package-120 type 302": 2,
+      "snowflake-cortex-300 type 499": 1,
+      "base-node-types-134 type 204": 1,
+      "Transform - Date": 1,
+      "Transform - Looped Load": 1
+    },
+    "by_sql_type": {
+      "31": 599,
+      "32": 554,
+      "Source": 393,
+      "80": 265,
+      "30": 235,
+      "25": 128,
+      "76": 111,
+      "data-security-package:::455": 64,
+      "26": 41,
+      "56": 2,
+      "external-data-package-120:::302": 2,
+      "snowflake-cortex-300:::499": 1,
+      "base-node-types-134:::204": 1,
+      "33": 1,
+      "55": 1
+    },
+    "by_materialization": {
+      "table": 1106,
+      "dynamic table": 265,
+      "view": 633,
+      "cortex search service": 1,
+      "(none/source)": 393
+    },
+    "by_location": {
+      "ENRICHED_DEFAULT": 621,
+      "TRANSFORM_DEFAULT": 378,
+      "RAW_SAP": 202,
+      "CURATED_DEFAULT": 139,
+      "ENRICHED_SIEBEL": 120,
+      "RAW_DEFAULT": 115,
+      "TRANSFORM_SMARTMETER": 97,
+      "TRANSFORM_CUSTOMER": 92,
+      "DP_002_NETWORK_ASSET": 64,
+      "RAW_SIEBEL": 60,
+      "CURATED_CUSTOMER": 47,
+      "DP_008_CUSTOMER_EXP": 38,
+      "TRANSFORM_CALLCENTRE": 36,
+      "ENRICHED_SAFETY": 33,
+      "CURATED_SMARTMETER": 31,
+      "DP_010": 30,
+      "RAW_SMARTMETER": 24,
+      "DP_015_SMARTMETER": 20,
+      "RAW_DONESAFE": 20,
+      "DP_013_SUPPLY_CHAIN": 19,
+      "DP_014_HEALTH_AND_SAFETY": 18,
+      "LEGACY_NDS": 18,
+      "ENRICHED_CALLCENTRE": 17,
+      "DP_009": 15,
+      "RAW_CALLCENTRE": 15,
+      "ENRICHED_SMARTMETER": 15,
+      "RAW_POWAPLANNER": 14,
+      "RAW_GENTRACK": 13,
+      "CURATED_CALLCENTRE": 12,
+      "RAW_HVSPEC": 10,
+      "TRANSFORM_SAFETY": 10,
+      "CURATED_SAFETY": 9,
+      "RAW_GIS": 9,
+      "RAW_SAFETY": 9,
+      "DP_004": 8,
+      "DP_TRANSFORMER_CAPACITY": 5,
+      "DP_007": 4,
+      "DP_006": 3,
+      "DP_012_NETWORK_PERFORMANCE": 2,
+      "RAW_QUALTRICS": 1,
+      "RAW_OKTA": 1,
+      "RAW_OTHER": 1,
+      "RAW_OUTAGE_CENTRE": 1,
+      "RAW_ADMS": 1,
+      "TRANSFORM_CORE": 1
+    },
+    "deploy_disabled": 0,
+    "missing_description": 483,
+    "nodes_with_quality_review_reasons": 1726,
+    "override_sql": 2,
+    "multisource": 63,
+    "custom_sql_nodes": 17,
+    "pre_sql_nodes": 118,
+    "post_sql_nodes": 84,
+    "select_distinct_nodes": 111,
+    "group_by_all_nodes": 1,
+    "truncate_before_nodes": 755,
+    "zero_key_nodes": 103,
+    "using_disabled_node_types": [
+      "RAW_DEFAULT.RAW_REGULATORY_DOCS_TEXT (base-node-types-134:::204)",
+      "TRANSFORM_DEFAULT.TRANSFORM_DIM_DATE_01 (33)",
+      "TRANSFORM_SMARTMETER.TRANSFORM_FACT_HALF_HOURLY_TRANSFORMER_SUMMARY_021 (55)"
+    ],
+    "duplicate_ids": {
+    },
+    "duplicate_location_names": {
+    },
+    "total_columns": 85836,
+    "columns_with_descriptions": 62791,
+    "columns_with_source_refs": 65621,
+    "columns_with_transforms": 23847,
+    "business_key_columns": 687,
+    "surrogate_key_columns": 141,
+    "columns_with_tests": 23,
+    "columns_with_nonempty_test_hashes": 764,
+    "columns_with_false_only_tests": 741,
+    "active_column_test_assertions": 28,
+    "nodes_with_tests_enabled": 753,
+    "nodes_with_applied_node_tests": 33,
+    "nodes_with_column_tests": 18,
+    "data_classification": {
+      "Internal Use Only": 1043,
+      "(missing)": 1040,
+      "Confidential": 266,
+      "Confidential - Personal Information": 49
+    },
+    "data_classification_raw_quoted_nodes": 104,
+    "data_domain": {
+      "(missing)": 1040,
+      "Electricity": 969,
+      "Customer": 240,
+      "Legal & Assurance": 79,
+      "Finance": 28,
+      "Electricity - Build": 13,
+      "Gas": 8,
+      "Digital": 6,
+      "Electricity - Operate and Maintain": 5,
+      "Policy Insights Regulations & Sustainability": 5,
+      "Electricity - Data": 3,
+      "People & Communications": 2
+    },
+    "nodes_with_column_tags": 344,
+    "nodes_with_masking_policy_tags": 40,
+    "masking_policy_tag_items": 123,
+    "column_tag_items": 427,
+    "column_tag_references": 106,
+    "column_tag_named_references": 10,
+    "column_tag_types": {
+      "DATA_MASKING_POLICY=Customer": 82,
+      "DATA_MASKING_POLICY=ONT": 22,
+      "DATA_MASKING_POLICY=Standard": 19
+    },
+    "masking_enabled_nodes": 16,
+    "row_access_enabled_nodes": 64,
+    "retention_policy_nodes": 822,
+    "retention_policies": {
+      "Remove 7 Years": 261,
+      "Remove 10 Years": 208,
+      "Remove 999 Years": 122,
+      "Remove 120 Years": 91,
+      "Retain 999 Indefinitely": 48,
+      "Retain 3 Years": 19,
+      "Retain 999 Years": 11,
+      "Remove 8 Years": 11,
+      "Retain 99 Years": 11,
+      "Retain 7 Years": 10,
+      "Retain 10 Indefinitely": 5,
+      "Retain 0 Indefinitely": 5,
+      "Remove 12 Months": 4,
+      "Remove 9999 Years": 3,
+      "Remove 100 Years": 3,
+      "Retain 10 Years": 2,
+      "Retain 666 Years": 2,
+      "Retain 120 Years": 1,
+      "Remove 99 Years": 1,
+      "Remove 6666 Years": 1,
+      "Retain 100 Indefinitely": 1,
+      "Remove 1 Months": 1,
+      "Retain 99 Indefinitely": 1
+    },
+    "data_type_base": {
+      "VARCHAR": 52532,
+      "NUMBER": 16802,
+      "TIMESTAMP_NTZ": 4949,
+      "BOOLEAN": 3483,
+      "DATE": 2032,
+      "TIMESTAMP": 1181,
+      "SMALLINT": 866,
+      "FLOAT": 702,
+      "DECIMAL": 646,
+      "TIMESTAMP_LTZ": 507,
+      "INT": 372,
+      "TIMESTAMP_TZ": 313,
+      "TIME": 248,
+      "VARIANT": 188,
+      "INTEGER": 184,
+      "GEOMETRY": 158,
+      "DOUBLE": 130,
+      "STRING": 120,
+      "": 70,
+      "CHAR": 55,
+      "TIMESTAMPNTZ": 49,
+      "VARCHAR COLLATE 'en-ci'": 47,
+      "BINARY": 47,
+      "DATETIME": 39,
+      "TINYINT": 34,
+      "TEXT": 20,
+      "BIT": 14,
+      "ARRAY": 12,
+      "float": 10,
+      "BIGINT": 6,
+      "int": 6,
+      "GEOGRAPHY": 4,
+      "date": 3,
+      "OBJECT": 3,
+      "NUMERIC": 2,
+      "VARHCAR": 1,
+      "varchar": 1
+    },
+    "top_nodes_by_columns": [
+      {
+        "node": "DP_002_NETWORK_ASSET.DIM_NETWORK_ASSET",
+        "columns": 527
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET",
+        "columns": 518
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_NETWORK_ASSET",
+        "columns": 511
+      },
+      {
+        "node": "DP_002_NETWORK_ASSET.DIM_NETWORK_ASSET_ELECTRICITY",
+        "columns": 510
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_SAP",
+        "columns": 408
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_ORG_EXT",
+        "columns": 372
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_S_ORG_EXT",
+        "columns": 372
+      },
+      {
+        "node": "RAW_SIEBEL.S_ORG_EXT",
+        "columns": 369
+      },
+      {
+        "node": "RAW_POWAPLANNER.MSDYN_PROJECTS",
+        "columns": 367
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_POWAPLANNER_CURRENT_MSDYN_PROJECTS",
+        "columns": 354
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_S_EVT_ACT",
+        "columns": 309
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_EVT_ACT",
+        "columns": 309
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_SAP_040",
+        "columns": 309
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_S_PROD_INT",
+        "columns": 306
+      },
+      {
+        "node": "RAW_SIEBEL.S_EVT_ACT",
+        "columns": 306
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_PROD_INT",
+        "columns": 306
+      },
+      {
+        "node": "RAW_SIEBEL.S_PROD_INT",
+        "columns": 303
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_LIPS",
+        "columns": 293
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_LIPS",
+        "columns": 293
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_EKPO",
+        "columns": 290
+      }
+    ]
+  },
+  "lineage": {
+    "source_mapping_entries": 2141,
+    "raw_dependency_references": 3389,
+    "repeated_dependency_references": 123,
+    "dependency_references": 3266,
+    "internal_edges": 3266,
+    "external_or_unmodeled_unique_references": 0,
+    "external_dependency_reference_count": 0,
+    "external_by_location": {
+    },
+    "same_name_elsewhere_count": 0,
+    "same_name_elsewhere_examples": [
+
+    ],
+    "self_reference_count": 0,
+    "self_references": [
+
+    ],
+    "weak_component_count": 132,
+    "weak_component_size_distribution": {
+      "1": 20,
+      "2": 31,
+      "3": 69,
+      "4": 1,
+      "5": 2,
+      "6": 2,
+      "7": 1,
+      "8": 2,
+      "11": 1,
+      "15": 1,
+      "32": 1,
+      "2002": 1
+    },
+    "largest_components": [
+      {
+        "size": 2002,
+        "examples": [
+          "CURATED_CALLCENTRE.CALL_CATEGORY_LIST",
+          "ENRICHED_CALLCENTRE.ENRICHED_CALL_CATEGORY_LIST",
+          "DP_004.CALL_CATEGORY_LIST",
+          "RAW_CALLCENTRE.RAW_CALL_CATEGORY_LIST",
+          "TRANSFORM_CALLCENTRE.TRANSFORM_CALL_SUMMARY_AND_CATEGORY_OUTPUTS_1"
+        ]
+      },
+      {
+        "size": 32,
+        "examples": [
+          "CURATED_DEFAULT.REPORT_CRITICAL_RISK_CONTROL",
+          "CURATED_DEFAULT.SAFETY_CULTURE_INSPECTIONS",
+          "TRANSFORM_DEFAULT.TRANSFORM_SAFETY_CULTURE_CRITICAL_RISK_CONTROL",
+          "DP_010.REPORT_CRITICAL_RISK_CONTROL",
+          "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_CURRENT_INSPECTIONS"
+        ]
+      },
+      {
+        "size": 15,
+        "examples": [
+          "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_CX_CALL_LST_ASS",
+          "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_S_CALL_LST",
+          "RAW_SIEBEL.CX_CALL_LST_ASS",
+          "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_CX_CALL_LST_ASS",
+          "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CDC_S_CAMP_CALL_LST"
+        ]
+      },
+      {
+        "size": 11,
+        "examples": [
+          "CURATED_DEFAULT.RAG_REGULATORY_DOCS_CHUNKS",
+          "TRANSFORM_DEFAULT.TRANSFORM_REGULATORY_DOCS_CHUNKS",
+          "DP_006.REGULATORY_DOCS_CHUNKS",
+          "ENRICHED_DEFAULT.ENRICHED_REGULATORY_DOCS_TEXT",
+          "TRANSFORM_DEFAULT.TRANSFORM_REGULATORY_DOCS_SUMMARY_2"
+        ]
+      },
+      {
+        "size": 8,
+        "examples": [
+          "DP_010.RISK",
+          "ENRICHED_SAFETY.ENRICHED_RISK",
+          "RAW_DONESAFE.RAW_RISK",
+          "RAW_DONESAFE.RAW_RISK_ASSESSMENT",
+          "RAW_DONESAFE.RAW_RISK_CLOSURE"
+        ]
+      },
+      {
+        "size": 8,
+        "examples": [
+          "CURATED_DEFAULT.DIM_SALES_DOCUMENT_SCHEDULE_LINE",
+          "TRANSFORM_DEFAULT.TRANSFORM_DIM_SALES_DOCUMENT_SCHEDULE_LINE",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_TVEPT",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_VBEP",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_TVEPT"
+        ]
+      },
+      {
+        "size": 7,
+        "examples": [
+          "DP_010.KEY_RISK_INDICATOR",
+          "ENRICHED_SAFETY.ENRICHED_KEY_RISK_INDICATOR",
+          "RAW_DONESAFE.RAW_KEY_RISK_INDICATOR",
+          "ENRICHED_SAFETY.ENRICHED_KEY_RISK_INDICATOR_VALUE",
+          "DP_010.KEY_RISK_INDICATOR_VALUE"
+        ]
+      },
+      {
+        "size": 6,
+        "examples": [
+          "CURATED_DEFAULT.DIM_CUSTOMER",
+          "TRANSFORM_DEFAULT.TRANSFORM_DIM_CUSTOMER",
+          "DP_013_SUPPLY_CHAIN.DIM_CUSTOMER",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_KNA1",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_KNA1"
+        ]
+      },
+      {
+        "size": 6,
+        "examples": [
+          "CURATED_DEFAULT.DIM_TRANSFER_ORDER_ITEM",
+          "TRANSFORM_DEFAULT.TRANSFORM_DIM_TRANSFER_ORDER_ITEM",
+          "DP_013_SUPPLY_CHAIN.DIM_TRANSFER_ORDER_ITEM",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_LTAP",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_LTAP"
+        ]
+      },
+      {
+        "size": 5,
+        "examples": [
+          "ENRICHED_SMARTMETER.ENRICHED_METER_TO_ICP_MAPPING_IHUB",
+          "RAW_SMARTMETER.RAW_METER_TO_ICP_MAPPING_IHUB",
+          "TRANSFORM_SMARTMETER.TRANSFORM_POWER_QUALITY_IHUB_ARCHIVE",
+          "RAW_SMARTMETER.RAW_POWER_QUALITY_IHUB_ARCHIVE",
+          "ENRICHED_SMARTMETER.ENRICHED_POWER_QUALITY_IHUB_ARCHIVE"
+        ]
+      },
+      {
+        "size": 5,
+        "examples": [
+          "ENRICHED_DEFAULT.ENRICHED_CDC_PI_FEEDER_METADATA",
+          "RAW_DEFAULT.RAW_PI_FEEDER_METADATA",
+          "ENRICHED_DEFAULT.ENRICHED_CURRENT_PI_FEEDER_METADATA",
+          "TRANSFORM_DEFAULT.TRANSFORM_TAG_FEEDER_MAPPING_HISTORY",
+          "ENRICHED_DEFAULT.TAG_FEEDER_MAPPING_HISTORY"
+        ]
+      },
+      {
+        "size": 4,
+        "examples": [
+          "DP_009.CAPITAL_PROJECT_PROGRAMME_POSITION",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_IMPR",
+          "ENRICHED_DEFAULT.ENRICHED_SAP_CDC_IMPR",
+          "RAW_SAP.IMPR"
+        ]
+      },
+      {
+        "size": 3,
+        "examples": [
+          "DP_010.RISK_REVIEW",
+          "ENRICHED_SAFETY.ENRICHED_RISK_REVIEW",
+          "RAW_DONESAFE.RAW_RISK_REVIEW"
+        ]
+      },
+      {
+        "size": 3,
+        "examples": [
+          "DP_010.AUDIT_AND_INSPECTION_FINDINGS",
+          "ENRICHED_SAFETY.ENRICHED_AUDIT_AND_INSPECTION_FINDINGS",
+          "RAW_DONESAFE.RAW_AUDIT_AND_INSPECTION_FINDINGS"
+        ]
+      },
+      {
+        "size": 3,
+        "examples": [
+          "DP_010.AUDIT_AND_INSPECTION_RECORDS",
+          "ENRICHED_SAFETY.ENRICHED_AUDIT_AND_INSPECTION_RECORDS",
+          "RAW_DONESAFE.RAW_AUDIT_AND_INSPECTION_RECORDS"
+        ]
+      }
+    ],
+    "cycle_node_count": 0,
+    "cycle_node_examples": [
+
+    ],
+    "max_topological_level": 33,
+    "root_nodes_without_internal_upstream": 524,
+    "leaf_nodes_without_internal_downstream": 362,
+    "isolated_nodes": [
+      "DP_004.INTERVENTION_TRACKING",
+      "ENRICHED_DEFAULT.ENRICHED_ELECTRICITY_NETWORK_PARAMETERS",
+      "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_CRITICAL_RISK_CONTROL_STATIC_REPORTING_LABEL",
+      "LEGACY_NDS.DIMOUTAGEPROPOSALBLOCK",
+      "LEGACY_NDS.DIMOUTAGERESTORATIONSTEP",
+      "LEGACY_NDS.DIMPLANNEDOUTAGETYPE",
+      "LEGACY_NDS.DIMPLANNEDWORKORDER",
+      "LEGACY_NDS.DIMTUIMASTER",
+      "LEGACY_NDS.FACTSAIDIPLANNED_CDC",
+      "LEGACY_NDS.FACTSAIDIUNPLANNED_CDC",
+      "LEGACY_NDS.FACTSAIFI",
+      "LEGACY_NDS.FACTSAIFI_CDC",
+      "RAW_CALLCENTRE.RAW_TELNET_COMMS_EXTRACT_LOG",
+      "RAW_DEFAULT.RAW_ADDRESS",
+      "RAW_DEFAULT.RAW_CUSTOMER_SUPPLY_POINT",
+      "RAW_DEFAULT.RAW_FEEDER",
+      "RAW_DEFAULT.RAW_MVLV_TRANSFORMER",
+      "RAW_DEFAULT.RAW_SUBSTATION",
+      "RAW_SAP.STXH",
+      "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_020"
+    ],
+    "top_fan_out": [
+      {
+        "node": "CURATED_DEFAULT.DIM_DATE",
+        "downstream_count": 70
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_ICP",
+        "downstream_count": 33
+      },
+      {
+        "node": "CURATED_CUSTOMER.DIM_SERVICE_REQUEST",
+        "downstream_count": 22
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_SRV_REQ",
+        "downstream_count": 20
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_WORK_ORDER",
+        "downstream_count": 15
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_ACTIVITY",
+        "downstream_count": 14
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_SAP",
+        "downstream_count": 13
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_T001",
+        "downstream_count": 12
+      },
+      {
+        "node": "CURATED_CUSTOMER.DIM_CUSTOMER_ACCOUNT",
+        "downstream_count": 12
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_NETWORK_ASSET",
+        "downstream_count": 12
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_PLANT",
+        "downstream_count": 12
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_COBK",
+        "downstream_count": 11
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_TRANSFORMER",
+        "downstream_count": 11
+      },
+      {
+        "node": "RAW_SMARTMETER.EIEP3_HEADER",
+        "downstream_count": 11
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_PRPS",
+        "downstream_count": 11
+      },
+      {
+        "node": "ENRICHED_SIEBEL.ENRICHED_SIEBEL_CURRENT_S_ADDR_PER",
+        "downstream_count": 11
+      },
+      {
+        "node": "ENRICHED_DEFAULT.ENRICHED_SAP_CURRENT_COEP",
+        "downstream_count": 11
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_NOTIFICATION",
+        "downstream_count": 10
+      },
+      {
+        "node": "CURATED_DEFAULT.DIM_WBS_ELEMENT",
+        "downstream_count": 10
+      },
+      {
+        "node": "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE",
+        "downstream_count": 10
+      }
+    ],
+    "top_fan_in": [
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_GIS_400",
+        "upstream_count": 38
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_GIS_010",
+        "upstream_count": 36
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_FINANCIAL_COST_TRANSACTION_ACTUALS",
+        "upstream_count": 25
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_NOTIFICATION",
+        "upstream_count": 24
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_FINANCIAL_COST_TRANSACTION_COMMITMENTS",
+        "upstream_count": 23
+      },
+      {
+        "node": "DP_013_SUPPLY_CHAIN.FACT_MATERIAL_DOCUMENTS_FLATTENED",
+        "upstream_count": 19
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_FINANCIAL_COST_TRANSACTION_BUDGET_PLAN",
+        "upstream_count": 19
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_MATERIAL_DOCUMENTS",
+        "upstream_count": 19
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_NETWORK_ASSET_MAINTENANCE_03",
+        "upstream_count": 17
+      },
+      {
+        "node": "TRANSFORM_CUSTOMER.TRANSFORM_DIM_SERVICE_REQUEST_030",
+        "upstream_count": 17
+      },
+      {
+        "node": "CURATED_DEFAULT.FACT_NETWORK_ASSET_MAINTENANCE",
+        "upstream_count": 16
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_WORK_ORDER",
+        "upstream_count": 16
+      },
+      {
+        "node": "TRANSFORM_CUSTOMER.TRANSFORM_FACT_ELECTRICITY_CONNECTION_QUOTE_ITEM",
+        "upstream_count": 16
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_PROFIT_CENTER_BUDGET",
+        "upstream_count": 15
+      },
+      {
+        "node": "DP_002_NETWORK_ASSET.MAINTENANCE_FLATTENED",
+        "upstream_count": 15
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_DIM_ICP_GENTRACK",
+        "upstream_count": 15
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_NETWORK_ASSET_MAINTENANCE_02",
+        "upstream_count": 15
+      },
+      {
+        "node": "TRANSFORM_DEFAULT.TRANSFORM_FACT_NETWORK_ASSET_MAINTENANCE_01",
+        "upstream_count": 15
+      },
+      {
+        "node": "TRANSFORM_SMARTMETER.TRANSFORM_FACT_HALF_HOURLY_USAGE_01",
+        "upstream_count": 13
+      },
+      {
+        "node": "TRANSFORM_CUSTOMER.TRANSFORM_FACT_ELECTRICITY_CONNECTION_UNIT",
+        "upstream_count": 13
+      }
+    ],
+    "top_external_references": [
+
+    ]
+  },
+  "sql_text_reference_audit": {
+    "macro_reference_occurrences": 4167,
+    "distinct_macro_targets": 2155,
+    "unresolved_ref_target_count": 13,
+    "unresolved_ref_occurrence_count": 14,
+    "unresolved_ref_targets": [
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "CAPITAL_PROJECT_SAP_ACCRUAL",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_ACCRUAL",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_ACCRUAL.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "CAPITAL_PROJECT_STAGING",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_STAGE_DATES",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_STAGE_DATES.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "POWAPLANNER_COST",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_COST_RAW",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_COST_RAW.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "POWAPLANNER_COST_BASE",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_COST_BASE",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_COST_BASE.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "POWAPLANNER_COST_BASE_UNPIVOT",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_COST_RAW",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_COST_RAW.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "POWAPLANNER_COST_SECOND_WORKING_DAY",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 2,
+        "consumers": "DP_009.CAPITAL_PROJECT_COST_RAW; DP_009.CAPITAL_PROJECT_COST_SECOND_WORKING_DAY",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_COST_RAW.yml; DP_009-CAPITAL_PROJECT_COST_SECOND_WORKING_DAY.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "POWAPLANNER_PROJECT_STATUS",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_STATUS",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_STATUS.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "PROJECT",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "SAP_PROJECT_TRANSACTION_ACTUAL",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_ACTUAL",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_ACTUAL.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "DP_009",
+        "target_name": "SAP_PROJECT_TRANSACTION_BUDGET",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "DP_009.CAPITAL_PROJECT_BUDGET",
+        "contexts": "operation.metadata.sourceMapping.0.customSQL.customSQL",
+        "files": "DP_009-CAPITAL_PROJECT_BUDGET.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "TRANSFORM_SMARTMETER",
+        "target_name": "STAGE_FACTHALFHOURLYESTIMATEDUSAGE",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.FACTHALFHOURLYESTIMATEDUSAGE",
+        "contexts": "operation.config.preSQL",
+        "files": "CURATED_SMARTMETER-FACTHALFHOURLYESTIMATEDUSAGE.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "TRANSFORM_SMARTMETER",
+        "target_name": "STAGE_FACTHALFHOURLYTRANSFORMERSUMMARY",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.FACTHALFHOURLYTRANSFORMERSUMMARY",
+        "contexts": "operation.config.preSQL",
+        "files": "CURATED_SMARTMETER-FACTHALFHOURLYTRANSFORMERSUMMARY.yml"
+      },
+      {
+        "reference_kind": "ref",
+        "target_location": "TRANSFORM_SMARTMETER",
+        "target_name": "STAGE_FACTHALFHOURLYUSAGE",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.FACTHALFHOURLYUSAGE",
+        "contexts": "operation.config.preSQL",
+        "files": "CURATED_SMARTMETER-FACTHALFHOURLYUSAGE.yml"
+      }
+    ],
+    "unresolved_ref_no_link_targets": [
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMDDACONTRACT",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMDDACONTRACT",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMDDACONTRACT.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMDDAFILE",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMDDAFILE",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMDDAFILE.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMENERGYFLOWDIRECTION",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMENERGYFLOWDIRECTION.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETERDATAPROVIDER",
+        "status": "unresolved_in_export",
+        "occurrence_count": 3,
+        "consumer_count": 2,
+        "consumers": "TRANSFORM_SMARTMETER.STAGE_DIMMETERDATAPROVIDER_ADD_MISSING_KEYS; TRANSFORM_SMARTMETER.STAGE_DIMMETERDATAPROVIDER_FINAL",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition; operation.metadata.sourceMapping.1.join.joinCondition",
+        "files": "TRANSFORM_SMARTMETER-STAGE_DIMMETERDATAPROVIDER_ADD_MISSING_KEYS.yml; TRANSFORM_SMARTMETER-STAGE_DIMMETERDATAPROVIDER_FINAL.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETSERVICEELEMENT",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMMETSERVICEELEMENT",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMMETSERVICEELEMENT.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETSERVICELOCATION",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMMETSERVICELOCATION",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMMETSERVICELOCATION.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMTRANSFORMER",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMTRANSFORMER",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "CURATED_SMARTMETER-DIMTRANSFORMER.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "PYTHON_WRAPPER_FUNCTIONS",
+        "target_name": "RAPIDFUZZ_EXTRACTONE",
+        "status": "unresolved_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "TRANSFORM_CALLCENTRE.TRANSFORM_CALL_GEOLOCATION_RESULT_110",
+        "contexts": "operation.metadata.columns.1.sourceColumnReferences.0.transform",
+        "files": "TRANSFORM_CALLCENTRE-TRANSFORM_CALL_GEOLOCATION_RESULT_110.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "RAW_DEFAULT",
+        "target_name": "REGULATORY_DOCS",
+        "status": "unresolved_in_export",
+        "occurrence_count": 4,
+        "consumer_count": 2,
+        "consumers": "ENRICHED_DEFAULT.ENRICHED_REGULATORY_DOCS_TEXT; RAW_DEFAULT.RAW_REGULATORY_DOCS_TEXT",
+        "contexts": "operation.config.postSQL; operation.metadata.columns.4.sourceColumnReferences.0.transform; operation.metadata.columns.5.sourceColumnReferences.0.transform; operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "ENRICHED_DEFAULT-ENRICHED_REGULATORY_DOCS_TEXT.yml; RAW_DEFAULT-RAW_REGULATORY_DOCS_TEXT.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "TRANSFORM_DEFAULT",
+        "target_name": "FUNCTION_VECTOR_OFFICE_OPEN_DAYS",
+        "status": "unresolved_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 1,
+        "consumers": "TRANSFORM_CUSTOMER.TRANSFORM_FACT_SERVICE_REQUEST",
+        "contexts": "operation.metadata.columns.18.sourceColumnReferences.0.transform",
+        "files": "TRANSFORM_CUSTOMER-TRANSFORM_FACT_SERVICE_REQUEST.yml"
+      },
+      {
+        "reference_kind": "ref_no_link",
+        "target_location": "TRANSFORM_SAFETY",
+        "target_name": "FUNCTION_PARSE_CSV",
+        "status": "unresolved_in_export",
+        "occurrence_count": 4,
+        "consumer_count": 2,
+        "consumers": "TRANSFORM_SAFETY.TRANSFORM_DIM_QUESTION; TRANSFORM_SAFETY.TRANSFORM_QUALTRICS_PARSED",
+        "contexts": "operation.metadata.sourceMapping.0.join.joinCondition",
+        "files": "TRANSFORM_SAFETY-TRANSFORM_DIM_QUESTION.yml; TRANSFORM_SAFETY-TRANSFORM_QUALTRICS_PARSED.yml"
+      }
+    ],
+    "structured_no_link_reference_count": 254,
+    "structured_no_link_unique_target_count": 183,
+    "structured_no_link_unique_consumer_target_pairs": 203,
+    "structured_no_link_not_modeled_target_count": 14,
+    "structured_no_link_not_modeled_consumer_target_pair_count": 17,
+    "structured_no_link_not_modeled_targets": [
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMDDACONTRACT",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMDDACONTRACT"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMDDAFILE",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMDDAFILE"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMENERGYFLOWDIRECTION",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMENERGYFLOWDIRECTION"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETERDATAPROVIDER",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 2,
+        "consumers": "TRANSFORM_SMARTMETER.STAGE_DIMMETERDATAPROVIDER_ADD_MISSING_KEYS; TRANSFORM_SMARTMETER.STAGE_DIMMETERDATAPROVIDER_FINAL"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETSERVICEELEMENT",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMMETSERVICEELEMENT"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMMETSERVICELOCATION",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMMETSERVICELOCATION"
+      },
+      {
+        "target_location": "BI_SMARTMETER",
+        "target_name": "DIMTRANSFORMER",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "CURATED_SMARTMETER.DIMTRANSFORMER"
+      },
+      {
+        "target_location": "ENRICHED_DEFAULT",
+        "target_name": "ENRICHED_SAFETY_CULTURE_GET_A_TEMPLATE",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_TEMPLATE"
+      },
+      {
+        "target_location": "ENRICHED_DEFAULT",
+        "target_name": "ENRICHED_SAFETY_CULTURE_GET_TEMPLATE_DEFINITION",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_TEMPLATE_DEFINITION"
+      },
+      {
+        "target_location": "ENRICHED_DEFAULT",
+        "target_name": "SAFETY_CULTURE_SEARCH_MODIFIED_TEMPLATES",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_MODIFIED_TEMPLATES"
+      },
+      {
+        "target_location": "ENRICHED_SAFETY",
+        "target_name": "ENRICHED_CONTRACTOR_HOURS_ESTIMATE",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "ENRICHED_SAFETY.ENRICHED_CDC_CONTRACTOR_HOURS_ESTIMATE"
+      },
+      {
+        "target_location": "RAW_DEFAULT",
+        "target_name": "REGULATORY_DOCS",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 2,
+        "consumers": "ENRICHED_DEFAULT.ENRICHED_REGULATORY_DOCS_TEXT; RAW_DEFAULT.RAW_REGULATORY_DOCS_TEXT"
+      },
+      {
+        "target_location": "TRANSFORM_DEFAULT",
+        "target_name": "FUNCTION_VECTOR_OFFICE_OPEN_DAYS",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 1,
+        "consumer_count": 1,
+        "consumers": "TRANSFORM_CUSTOMER.TRANSFORM_FACT_SERVICE_REQUEST"
+      },
+      {
+        "target_location": "TRANSFORM_SAFETY",
+        "target_name": "FUNCTION_PARSE_CSV",
+        "target_status": "not_modeled_in_export",
+        "occurrence_count": 2,
+        "consumer_count": 2,
+        "consumers": "TRANSFORM_SAFETY.TRANSFORM_DIM_QUESTION; TRANSFORM_SAFETY.TRANSFORM_QUALTRICS_PARSED"
+      }
+    ]
+  },
+  "subgraphs": {
+    "unique_nodes_covered": 1981,
+    "nodes_not_covered": 417,
+    "unknown_step_count": 98,
+    "unknown_step_examples": [
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "2e23d804-4140-4b53-865b-56bc91b47bc6"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "3892ecd1-6fe2-496e-88ea-6527f96d7bbe"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "48f43f87-821c-4a32-9ff3-7364cfb2ff05"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "5118d3fc-24ec-46ad-95b9-0c00252e8850"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "6c955453-b174-49bb-b739-353efc2b3739"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "7a3ba5ef-7026-47a5-8fba-67b60710fb1e"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "92c8c948-ef34-4332-ae5f-07119327466c"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "a80ac1dd-8131-469a-a5a4-88992fb35f6e"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "b487c95e-aba3-4430-bd38-1ed93724bc0a"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "bb70836b-bc53-4f24-9e45-ed243cade0d8"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "c5bf1dc9-2a59-4b76-97fe-08af8cf81c76"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "dfc88691-89b0-49ba-8ece-9c5b259c3757"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "e0d70abf-b3b1-49a0-8466-67c7c98419fe"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "f2681230-0e7c-4497-8fc3-cf8ea13b3404"
+      },
+      {
+        "subgraph": "ADMS - Raw To Enhanced",
+        "step": "f823603b-a810-4142-89ff-376cfc985232"
+      },
+      {
+        "subgraph": "AHS-122 CONAN",
+        "step": "empty"
+      },
+      {
+        "subgraph": "Customer Connections",
+        "step": "9b110001-1201-4401-a101-561001a1a014"
+      },
+      {
+        "subgraph": "DAA-3056 Intellihub NODS Ingestion",
+        "step": "160bc7f2-c07d-488c-99f7-91451d87f94e"
+      },
+      {
+        "subgraph": "DAA-3056 Intellihub NODS Ingestion",
+        "step": "f264a348-ba9d-4d83-bbdf-0415b1ac0282"
+      },
+      {
+        "subgraph": "DAA-3225 Dim Transformer",
+        "step": "6633a862-16ce-42d9-9fef-5d4548a15583"
+      },
+      {
+        "subgraph": "DAA-3596 New Smartmeter DP",
+        "step": "f2ff1939-411e-4f8e-a63b-af750ea2c149"
+      },
+      {
+        "subgraph": "Dev: MOD-143",
+        "step": "32b0807e-796f-481d-89fd-0406237ceeda"
+      },
+      {
+        "subgraph": "Dev: MOD-143",
+        "step": "5adb64e7-96e1-40e1-a18e-f1daccb9c05d"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "0085c276-b79e-4437-9133-12b9832c683d"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "07b059da-f499-4eb3-8d6d-05e88991a853"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "1654f31a-7071-426c-9837-c9f91d98c5b3"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "1db4736a-9912-4308-a118-aebe6e166f91"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "22ea5b96-9a11-404d-86f5-447eeadf387c"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "99824e77-d6fb-4b37-9961-6c822add2d1e"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "9de4e0aa-02b5-4ec7-a9e9-b27a4d9d1cfe"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "ad4b446e-53f6-48af-9159-93670d6654f3"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "c245de6d-7707-4693-ac5c-9b333cb45eb5"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "dd0874b5-7387-4cbd-b589-c30c9207f60b"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "f2fb699c-c740-42ea-a97b-1644a72f2bcb"
+      },
+      {
+        "subgraph": "DoneSafe",
+        "step": "fb9fee51-d5a4-4ddf-a9d8-0222f9d32ecd"
+      },
+      {
+        "subgraph": "EA-1586",
+        "step": "1e95d5f7-18a2-4041-8965-aad85a79a81e"
+      },
+      {
+        "subgraph": "EA-1586",
+        "step": "bdf1388e-587b-4b35-99b3-547623f331eb"
+      },
+      {
+        "subgraph": "ICP",
+        "step": "17ca4922-d326-4488-affb-5e2a80ecdff5"
+      },
+      {
+        "subgraph": "ICP",
+        "step": "182eed05-0d11-4bbb-8dba-4ea8fced8c7d"
+      },
+      {
+        "subgraph": "NPC-2030-CAPITALDELIVERY",
+        "step": "29294e53-3bce-4c7a-ab6c-26c3960ac03e"
+      },
+      {
+        "subgraph": "NPC-2030-CAPITALDELIVERY",
+        "step": "49469b05-72e8-4cf3-b664-7c409431c79b"
+      },
+      {
+        "subgraph": "NPC-2030-CAPITALDELIVERY",
+        "step": "55016b7a-9ae3-4ef6-be67-9baaf980ae8f"
+      },
+      {
+        "subgraph": "NPC-2030-CAPITALDELIVERY",
+        "step": "f1f93d7d-9e92-4a86-ad54-a8e9b6cd471e"
+      },
+      {
+        "subgraph": "Process FactHalfHourlyUsage",
+        "step": "f6e8be84-6f58-4c14-9c46-59ec216aebce"
+      },
+      {
+        "subgraph": "SIEBEL",
+        "step": "5132b0c6-2e73-4f30-bfe4-c8a6cbbcf7a6"
+      },
+      {
+        "subgraph": "SIEBEL",
+        "step": "5c420787-17de-470c-af4a-ccd4c382bb8f"
+      },
+      {
+        "subgraph": "SIEBEL",
+        "step": "a80b2852-533c-4d59-8a5e-9bbebc206351"
+      },
+      {
+        "subgraph": "SIEBEL",
+        "step": "ef751c7d-29b3-4536-ae42-3ad24ba4e182"
+      },
+      {
+        "subgraph": "SIEBEL",
+        "step": "fa8ba9f4-35c9-4add-8966-975dbaa83fe1"
+      },
+      {
+        "subgraph": "Smart Meter Data Quality Checks",
+        "step": "1e297570-6ffc-4d13-9e24-7bba79446251"
+      }
+    ],
+    "largest": [
+      {
+        "name": "SIEBEL",
+        "resolved_nodes": 251,
+        "unknown_steps": 5
+      },
+      {
+        "name": "SIEBEL-SR-ACTIVITY",
+        "resolved_nodes": 146,
+        "unknown_steps": 0
+      },
+      {
+        "name": "daa-2995-project-asset-creation",
+        "resolved_nodes": 143,
+        "unknown_steps": 2
+      },
+      {
+        "name": "Customer Connections",
+        "resolved_nodes": 127,
+        "unknown_steps": 1
+      },
+      {
+        "name": "daa-2769-fsp-security-part-1",
+        "resolved_nodes": 104,
+        "unknown_steps": 0
+      },
+      {
+        "name": "MS-211 - GIS - Raw to Enriched",
+        "resolved_nodes": 101,
+        "unknown_steps": 0
+      },
+      {
+        "name": "DAA-3604-MDC",
+        "resolved_nodes": 90,
+        "unknown_steps": 0
+      },
+      {
+        "name": "ai-network-section-model",
+        "resolved_nodes": 90,
+        "unknown_steps": 0
+      },
+      {
+        "name": "Dev: MOD-43 - Dim_Network_Asset GIS Connection",
+        "resolved_nodes": 89,
+        "unknown_steps": 0
+      },
+      {
+        "name": "NPC-2030-CAPITALDELIVERY",
+        "resolved_nodes": 87,
+        "unknown_steps": 4
+      },
+      {
+        "name": "daa-2456-notification-reporting-date-logic",
+        "resolved_nodes": 87,
+        "unknown_steps": 0
+      },
+      {
+        "name": "daa-2513-affected-nodes",
+        "resolved_nodes": 80,
+        "unknown_steps": 0
+      },
+      {
+        "name": "ICP",
+        "resolved_nodes": 80,
+        "unknown_steps": 2
+      },
+      {
+        "name": "Network Asset & Maintenance",
+        "resolved_nodes": 79,
+        "unknown_steps": 0
+      },
+      {
+        "name": "daa-1701-Standards-Forecast",
+        "resolved_nodes": 78,
+        "unknown_steps": 1
+      },
+      {
+        "name": "daa-2052-hse-part-1",
+        "resolved_nodes": 70,
+        "unknown_steps": 1
+      },
+      {
+        "name": "DAA-24-LV-Restoration",
+        "resolved_nodes": 66,
+        "unknown_steps": 0
+      },
+      {
+        "name": "daa-2536-variable-costs",
+        "resolved_nodes": 63,
+        "unknown_steps": 0
+      },
+      {
+        "name": "daa-2769-rls-masking-fsp",
+        "resolved_nodes": 62,
+        "unknown_steps": 1
+      },
+      {
+        "name": "DoneSafe",
+        "resolved_nodes": 61,
+        "unknown_steps": 12
+      }
+    ],
+    "empty": [
+      "DAA-2765-ADMS-OMS-Current-state",
+      "daa-2533-enriched-oms-outage-table"
+    ],
+    "duplicate_memberships": 700
+  },
+  "jobs": {
+    "with_subgraph_references": 15,
+    "with_exclude_selector": 16,
+    "with_wildcards": 2,
+    "selector_issue_count": 13,
+    "selector_issues": [
+      {
+        "job_id": "40",
+        "job_name": "Process Conan",
+        "selector_kind": "include",
+        "location": "TRANSFORM_CALLCENTRE",
+        "name": "TRANSFORM_LATEST_RECORD_PER_ICP",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "69",
+        "job_name": "Process DIM_TRANSFORMER",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_DIM_TRANSFORMER_1",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "69",
+        "job_name": "Process DIM_TRANSFORMER",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_DIM_TRANSFORMER_2",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "33",
+        "job_name": "Process Network Asset Management and Maintenance",
+        "selector_kind": "exclude",
+        "location": "ENRICHED_DEFAULT",
+        "name": "ENRICHED_CDC_STANDARDS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "33",
+        "job_name": "Process Network Asset Management and Maintenance",
+        "selector_kind": "exclude",
+        "location": "ENRICHED_DEFAULT",
+        "name": "ENRICHED_CURRENT_STANDARDS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_ELECTRICITY_NETWORK_SECTION_PATH_03",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_165",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_225",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_325",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "82",
+        "job_name": "Process Safety Culture",
+        "selector_kind": "include",
+        "location": "DP_010",
+        "name": "SAFETY_CULTURE_DATA_FEED_FOR_INSPECTION_ITEMS_CRITICAL_RISK_QUESTIONS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "26",
+        "job_name": "Process VTS Extracts",
+        "selector_kind": "include",
+        "location": "BI_SMARTMETER",
+        "name": "FACT_LOOSE_NEUTRAL_DETECTION",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "26",
+        "job_name": "Process VTS Extracts",
+        "selector_kind": "exclude",
+        "location": "BI_CORE",
+        "name": "DIM_DATE",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "20",
+        "job_name": "Process to DIM_DATE",
+        "selector_kind": "include",
+        "location": "BI_CORE",
+        "name": "DIM_DATE",
+        "selector_type": "node",
+        "wildcard": false
+      }
+    ],
+    "with_possible_trailing_boolean_operator": [
+      "Process to FIXED_ASSET"
+    ],
+    "with_unbalanced_braces": [
+
+    ],
+    "missing_subgraph_references": [
+
+    ],
+    "estimated_unique_nodes_covered": 982,
+    "estimated_nodes_not_covered": 1416,
+    "largest_estimated_direct_selections": [
+      {
+        "name": "Process Siebel",
+        "estimated_nodes": 201,
+        "subgraphs": "SIEBEL"
+      },
+      {
+        "name": "Process Siebel SR Activity",
+        "estimated_nodes": 122,
+        "subgraphs": "SIEBEL-SR-ACTIVITY"
+      },
+      {
+        "name": "Process Network Section Model",
+        "estimated_nodes": 90,
+        "subgraphs": "ai-network-section-model"
+      },
+      {
+        "name": "Process Capital Delivery",
+        "estimated_nodes": 87,
+        "subgraphs": "NPC-2030-CAPITALDELIVERY"
+      },
+      {
+        "name": "Process LV Restoration",
+        "estimated_nodes": 66,
+        "subgraphs": "DAA-24-LV-Restoration"
+      },
+      {
+        "name": "Process HSE Worked Hours",
+        "estimated_nodes": 64,
+        "subgraphs": "daa-2052-hse-part-1"
+      },
+      {
+        "name": "Process GIS Data Extracts Electricity Assets",
+        "estimated_nodes": 57,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Safety Culture",
+        "estimated_nodes": 55,
+        "subgraphs": "Safety Culture"
+      },
+      {
+        "name": "Process Fact Half Hourly Usage",
+        "estimated_nodes": 44,
+        "subgraphs": "Process FactHalfHourlyUsage"
+      },
+      {
+        "name": "Process Conan",
+        "estimated_nodes": 41,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Network Asset Management and Maintenance",
+        "estimated_nodes": 38,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Feeder and Zone Substation Load Fact Tables",
+        "estimated_nodes": 34,
+        "subgraphs": "Job - Feeder and Zone Substation Load Fact Tables"
+      },
+      {
+        "name": "Process DIM_TRANSFORMER",
+        "estimated_nodes": 28,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Fact Power Quality",
+        "estimated_nodes": 25,
+        "subgraphs": "DAA-3056 Intellihub NODS Ingestion"
+      },
+      {
+        "name": "Process Corrective Maintenance Groupings",
+        "estimated_nodes": 21,
+        "subgraphs": "DAA-2654: CM Grouping"
+      }
+    ]
+  },
+  "environments": {
+    "names": [
+      "EDW_INTEGRATION",
+      "EDW_PREPROD",
+      "EDW_PROD",
+      "EDW_TEST",
+      "EPHEMERAL_SLOT_1"
+    ],
+    "location_mappings": [
+      {
+        "name": "EDW_INTEGRATION",
+        "mapping_count": 53,
+        "databases": "EDW_INTEGRATION_BI; EDW_INTEGRATION_CURATED; EDW_INTEGRATION_DATA_PRODUCTS; EDW_INTEGRATION_PLATFORM; EDW_INTEGRATION_RAW; EDW_INTEGRATION_TRANSFORM; EDW_TEST_RAW",
+        "missing_declared_locations": "",
+        "undeclared_mappings": ""
+      },
+      {
+        "name": "EDW_PREPROD",
+        "mapping_count": 53,
+        "databases": "EDW_PREPROD_BI; EDW_PREPROD_CURATED; EDW_PREPROD_DATA_PRODUCTS; EDW_PREPROD_PLATFORM; EDW_PREPROD_RAW; EDW_PREPROD_TRANSFORM",
+        "missing_declared_locations": "",
+        "undeclared_mappings": ""
+      },
+      {
+        "name": "EDW_PROD",
+        "mapping_count": 53,
+        "databases": "EDW_PROD_BI; EDW_PROD_CURATED; EDW_PROD_DATA_PRODUCTS; EDW_PROD_PLATFORM; EDW_PROD_RAW; EDW_PROD_TRANSFORM",
+        "missing_declared_locations": "",
+        "undeclared_mappings": ""
+      },
+      {
+        "name": "EDW_TEST",
+        "mapping_count": 53,
+        "databases": "EDW_TEST_BI; EDW_TEST_CURATED; EDW_TEST_DATA_PRODUCTS; EDW_TEST_PLATFORM; EDW_TEST_RAW; EDW_TEST_TRANSFORM; RAW_TEST",
+        "missing_declared_locations": "",
+        "undeclared_mappings": ""
+      },
+      {
+        "name": "EPHEMERAL_SLOT_1",
+        "mapping_count": 53,
+        "databases": "EPHEMERAL_SLOT_1_EDW_INTEGRATION_BI; EPHEMERAL_SLOT_1_EDW_INTEGRATION_CURATED; EPHEMERAL_SLOT_1_EDW_INTEGRATION_DATA_PRODUCTS; EPHEMERAL_SLOT_1_EDW_INTEGRATION_PLATFORM; EPHEMERAL_SLOT_1_EDW_INTEGRATION_RAW; EPHEMERAL_SLOT_1_EDW_INTEGRATION_TRANSFORM; EPHEMERAL_SLOT_1_EDW_TEST_RAW",
+        "missing_declared_locations": "",
+        "undeclared_mappings": ""
+      }
+    ],
+    "target_databases": {
+      "EDW_INTEGRATION": [
+        "EDW_INTEGRATION_BI",
+        "EDW_INTEGRATION_CURATED",
+        "EDW_INTEGRATION_DATA_PRODUCTS",
+        "EDW_INTEGRATION_PLATFORM",
+        "EDW_INTEGRATION_RAW",
+        "EDW_INTEGRATION_TRANSFORM",
+        "EDW_TEST_RAW"
+      ],
+      "EDW_PREPROD": [
+        "EDW_PREPROD_BI",
+        "EDW_PREPROD_CURATED",
+        "EDW_PREPROD_DATA_PRODUCTS",
+        "EDW_PREPROD_PLATFORM",
+        "EDW_PREPROD_RAW",
+        "EDW_PREPROD_TRANSFORM"
+      ],
+      "EDW_PROD": [
+        "EDW_PROD_BI",
+        "EDW_PROD_CURATED",
+        "EDW_PROD_DATA_PRODUCTS",
+        "EDW_PROD_PLATFORM",
+        "EDW_PROD_RAW",
+        "EDW_PROD_TRANSFORM"
+      ],
+      "EDW_TEST": [
+        "EDW_TEST_BI",
+        "EDW_TEST_CURATED",
+        "EDW_TEST_DATA_PRODUCTS",
+        "EDW_TEST_PLATFORM",
+        "EDW_TEST_RAW",
+        "EDW_TEST_TRANSFORM",
+        "RAW_TEST"
+      ],
+      "EPHEMERAL_SLOT_1": [
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_BI",
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_CURATED",
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_DATA_PRODUCTS",
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_PLATFORM",
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_RAW",
+        "EPHEMERAL_SLOT_1_EDW_INTEGRATION_TRANSFORM",
+        "EPHEMERAL_SLOT_1_EDW_TEST_RAW"
+      ]
+    }
+  },
+  "packages": [
+    {
+      "file": "base-node-types-134.yml",
+      "name": "base-node-types-134",
+      "package_id": "@coalesce/snowflake/base-node-types",
+      "release_id": "0212bdf5-3463-41f2-b552-de7f44cf0ff5",
+      "configured_node_type_count": 6,
+      "disabled_node_type_ids": "173;188;194;204;205;248",
+      "default_storage_locations": ""
+    },
+    {
+      "file": "data-security-package.yml",
+      "name": "data-security-package",
+      "package_id": "@coalesce/snowflake/data-security-package",
+      "release_id": "49964728-ac8a-4c74-bd9f-b58c90794d21",
+      "configured_node_type_count": 2,
+      "disabled_node_type_ids": "",
+      "default_storage_locations": "CURATED_DEFAULT"
+    },
+    {
+      "file": "external-data-package-120.yml",
+      "name": "external-data-package-120",
+      "package_id": "@coalesce/external-data-package",
+      "release_id": "c26af3cf-6c35-4e12-9936-dc215fd469bb",
+      "configured_node_type_count": 10,
+      "disabled_node_type_ids": "298;299;303;323;324;327;346;347;372",
+      "default_storage_locations": "RAW_DEFAULT"
+    },
+    {
+      "file": "snowflake-cortex-300.yml",
+      "name": "snowflake-cortex-300",
+      "package_id": "@coalesce/snowflake/cortex",
+      "release_id": "11b0cdb6-3f15-4af2-9f4b-13a90d6093cf",
+      "configured_node_type_count": 7,
+      "disabled_node_type_ids": "261;262;271;279;337;429",
+      "default_storage_locations": ""
+    }
+  ],
+  "node_types": [
+    {
+      "id": "76",
+      "name": "Copy Into",
+      "capitalized": "Copy of COPY INTO WITH FULL LOAD OPTION",
+      "short": "'COPY'",
+      "plural": "Copy Into",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 50148,
+      "path": "nodeTypes/CopyInto-76"
+    },
+    {
+      "id": "25",
+      "name": "Dimension",
+      "capitalized": "Dimension - With Geometry",
+      "short": "DIM",
+      "plural": "Dimensions",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 40805,
+      "path": "nodeTypes/Dimension-25"
+    },
+    {
+      "id": "Dimension",
+      "name": "Dimension",
+      "capitalized": "Dimension",
+      "short": "DIM",
+      "plural": "Dimensions",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 17316,
+      "path": "nodeTypes/Dimension-Dimension"
+    },
+    {
+      "id": "80",
+      "name": "Dynamic Table Work",
+      "capitalized": "Dynamic Table Work",
+      "short": "DT_WRK",
+      "plural": "Dynamic Tables",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 54929,
+      "path": "nodeTypes/DynamicTableWork-80"
+    },
+    {
+      "id": "26",
+      "name": "Fact",
+      "capitalized": "Fact",
+      "short": "FACT",
+      "plural": "Facts",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 14133,
+      "path": "nodeTypes/Fact-26"
+    },
+    {
+      "id": "Fact",
+      "name": "Fact",
+      "capitalized": "Fact",
+      "short": "FCT",
+      "plural": "Facts",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 7331,
+      "path": "nodeTypes/Fact-Fact"
+    },
+    {
+      "id": "56",
+      "name": "Fact - Looped Load",
+      "capitalized": "Fact - Looped Load",
+      "short": "FACT",
+      "plural": "Facts",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 35582,
+      "path": "nodeTypes/Fact-LoopedLoad-56"
+    },
+    {
+      "id": "30",
+      "name": "Persistent Stage",
+      "capitalized": "Persistent Stage",
+      "short": "plural: Persistent Stages",
+      "plural": "Persistent Stages",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 35752,
+      "path": "nodeTypes/PersistentStage-30"
+    },
+    {
+      "id": "persistentStage",
+      "name": "Persistent Stage",
+      "capitalized": "Persistent Stage",
+      "short": "PSTG",
+      "plural": "Persistent Stages",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 17760,
+      "path": "nodeTypes/PersistentStage-persistentStage"
+    },
+    {
+      "id": "Stage",
+      "name": "Stage",
+      "capitalized": "Stage",
+      "short": "STG",
+      "plural": "Stages",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 5296,
+      "path": "nodeTypes/Stage-Stage"
+    },
+    {
+      "id": "31",
+      "name": "Transform",
+      "capitalized": "Transform",
+      "short": "TRANSFORM",
+      "plural": "Transformations",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 8368,
+      "path": "nodeTypes/Transform-31"
+    },
+    {
+      "id": "33",
+      "name": "Transform - Date",
+      "capitalized": "Transform Date",
+      "short": "TRANSFORM_DATE",
+      "plural": "Dates",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 6168,
+      "path": "nodeTypes/Transform-Date-33"
+    },
+    {
+      "id": "55",
+      "name": "Transform - Looped Load",
+      "capitalized": "Transform - Looped Load",
+      "short": "TRANSFORM",
+      "plural": "Transformations",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 30244,
+      "path": "nodeTypes/Transform-LoopedLoad-55"
+    },
+    {
+      "id": "32",
+      "name": "View",
+      "capitalized": "View",
+      "short": "tagColor: '#C4C4C4'",
+      "plural": "Views",
+      "disabled": false,
+      "template_count": 2,
+      "template_bytes": 3426,
+      "path": "nodeTypes/View-32"
+    },
+    {
+      "id": "View",
+      "name": "View",
+      "capitalized": "View",
+      "short": "V",
+      "plural": "Views",
+      "disabled": true,
+      "template_count": 2,
+      "template_bytes": 2047,
+      "path": "nodeTypes/View-View"
+    }
+  ],
+  "workflows": [
+    {
+      "file": "SQL-Linting.yml",
+      "name": "CI SQL Lint",
+      "triggers": "pull_request",
+      "jobs": "coalesce_sql_lint",
+      "coa_version": null
+    },
+    {
+      "file": "cancel-ci-on-closed-pr.yml",
+      "name": "Cancel Workflows For Closed PRs",
+      "triggers": "pull_request",
+      "jobs": "cancel",
+      "coa_version": null
+    },
+    {
+      "file": "coalesce-job-impact.yml",
+      "name": "CI Job Impact Analysis",
+      "triggers": "pull_request",
+      "jobs": "detect_environment; job_impact_analysis",
+      "coa_version": "7.39.0"
+    },
+    {
+      "file": "deploy-coalesce.yml",
+      "name": "Deploy Coalesce",
+      "triggers": "pull_request",
+      "jobs": "resolve; process_deployment_steps; deploy",
+      "coa_version": "7.52.1"
+    },
+    {
+      "file": "development-standards.yml",
+      "name": "CI Development Standards",
+      "triggers": "pull_request",
+      "jobs": "detect_environment; development_standards_check",
+      "coa_version": "7.39.0"
+    },
+    {
+      "file": "nodetype-change-report.yml",
+      "name": "Report on nodeType or Package changes as these require special review/approval",
+      "triggers": "pull_request; workflow_dispatch",
+      "jobs": "changed-files",
+      "coa_version": null
+    },
+    {
+      "file": "non-prod-informatica-s3-sync.yml",
+      "name": "Non-Prod Informatica S3 Sync",
+      "triggers": "workflow_dispatch; push",
+      "jobs": "non-prod-deploy",
+      "coa_version": null
+    },
+    {
+      "file": "plan-deploymemt.yml",
+      "name": "CI Deployment Plan",
+      "triggers": "pull_request",
+      "jobs": "detect_environment; plan",
+      "coa_version": "7.39.0"
+    },
+    {
+      "file": "process-deployment-steps.yml",
+      "name": "Process Deployment Steps",
+      "triggers": "workflow_call",
+      "jobs": "process",
+      "coa_version": null
+    },
+    {
+      "file": "prod-informatica-s3-sync.yml",
+      "name": "Prod Informatica S3 Sync",
+      "triggers": "workflow_dispatch; push",
+      "jobs": "prod-deploy",
+      "coa_version": null
+    },
+    {
+      "file": "run-coa-refresh.yml",
+      "name": "Run COA Refresh",
+      "triggers": "workflow_dispatch",
+      "jobs": "resolve; process_refresh; refresh",
+      "coa_version": "7.52.1"
+    },
+    {
+      "file": "sync-branches.yml",
+      "name": "Branch Sync Test",
+      "triggers": "push",
+      "jobs": "sync-main-to-preprod; sync-main-to-test",
+      "coa_version": null
+    },
+    {
+      "file": "validate-coa-refresh.yml",
+      "name": "Validate COA Refresh Command",
+      "triggers": "pull_request_target; issue_comment",
+      "jobs": "resolve; validate_deployment_plan; validate_refresh; publish_validation",
+      "coa_version": null
+    }
+  ],
+  "secret_scan": {
+    "finding_count": 0,
+    "findings": [
+
+    ]
+  }
+}

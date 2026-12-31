@@ -1,0 +1,93 @@
+{
+  "widest_dims": [
+    [
+      "DIM_NETWORK_ASSET",
+      511
+    ],
+    [
+      "DIM_ICP",
+      189
+    ],
+    [
+      "DIM_NETWORK_ASSET_NOTIFICATION",
+      122
+    ],
+    [
+      "DIM_ICP_VECTOR_HISTORY",
+      106
+    ],
+    [
+      "DIM_DATE",
+      99
+    ]
+  ],
+  "dims_over_100_cols": 4,
+  "facts_without_flagged_bk": [
+    "FACT_DISTRIBUTED_GENERATION_EVENT",
+    "FACT_HALF_HOURLY_USAGE",
+    "FACT_CUSTOMER_PROJECT_VARIATION",
+    "FACT_HSE_STATISTICS",
+    "FACT_DISTRIBUTED_GENERATION_RESERVATION",
+    "FACT_HALF_HOURLY_ESTIMATED_USAGE",
+    "FACT_MATERIAL_DOCUMENTS",
+    "FACT_ELECTRICITY_NETWORK_SECTION"
+  ],
+  "facts_total": 43,
+  "fact_grain_in_description": 13,
+  "smartmeter_legacy_dims": [
+    "DIMNETWORKICP",
+    "DIM_LOOSE_NEUTRAL_DETECTION_FILE",
+    "DIM_READING_STATUS",
+    "DIMMETSERVICELOCATION",
+    "DIMTRANSFORMER",
+    "DIMICPREGISTRY",
+    "DIMDDACONTRACT",
+    "DIMMETERDATAPROVIDER",
+    "DIMTRADINGPERIOD",
+    "DIMMETSERVICEELEMENT",
+    "DIM_POWER_QUALITY_FILE",
+    "DIMDDAFILE",
+    "DIMENERGYFLOWDIRECTION"
+  ],
+  "curated_views_named_legacy": [
+    "FACTHALFHOURLYUSAGE",
+    "FACTHALFHOURLYESTIMATEDUSAGE",
+    "DIMTRADINGPERIOD",
+    "FACTHALFHOURLYTRANSFORMERSUMMARY"
+  ],
+  "node_types_total": 15,
+  "node_types_top": [
+    [
+      "31",
+      599
+    ],
+    [
+      "32",
+      554
+    ],
+    [
+      "Source",
+      393
+    ],
+    [
+      "80",
+      265
+    ],
+    [
+      "30",
+      235
+    ],
+    [
+      "25",
+      128
+    ],
+    [
+      "76",
+      111
+    ],
+    [
+      "data-security-package:::455",
+      64
+    ]
+  ]
+}

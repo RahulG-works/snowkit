@@ -1,0 +1,333 @@
+{
+  "files": {
+    "file_count": 2618,
+    "directory_count": 34,
+    "archive_entry_count": 2652,
+    "bytes": 56174804,
+    "zip_bytes": 8974296,
+    "zip_sha256": "279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797"
+  },
+  "project": {
+    "node_count": 2398,
+    "job_count": 44,
+    "subgraph_count": 89,
+    "environment_count": 5,
+    "storage_location_count": 53,
+    "workflow_count": 13,
+    "macro_count": 9
+  },
+  "nodes": {
+    "by_operation_type": {
+      "sql": 2005,
+      "sourceInput": 393
+    },
+    "by_node_type": {
+      "Transform": 599,
+      "View": 554,
+      "Source Input": 393,
+      "Dynamic Table Work": 265,
+      "Persistent Stage": 235,
+      "Dimension": 128,
+      "Copy Into": 111,
+      "data-security-package type 455": 64,
+      "Fact": 41,
+      "Fact - Looped Load": 2,
+      "external-data-package-120 type 302": 2,
+      "snowflake-cortex-300 type 499": 1,
+      "base-node-types-134 type 204": 1,
+      "Transform - Date": 1,
+      "Transform - Looped Load": 1
+    },
+    "by_materialization": {
+      "table": 1106,
+      "dynamic table": 265,
+      "view": 633,
+      "cortex search service": 1,
+      "(none/source)": 393
+    },
+    "deploy_disabled": 0,
+    "missing_description": 483,
+    "total_columns": 85836,
+    "columns_with_descriptions": 62791,
+    "columns_with_source_refs": 65621,
+    "nodes_with_tests_enabled": 753,
+    "nodes_with_applied_node_tests": 33,
+    "nodes_with_column_tests": 18,
+    "data_classification": {
+      "Internal Use Only": 1043,
+      "(missing)": 1040,
+      "Confidential": 266,
+      "Confidential - Personal Information": 49
+    },
+    "nodes_with_column_tags": 344,
+    "masking_enabled_nodes": 16,
+    "row_access_enabled_nodes": 64,
+    "retention_policy_nodes": 822
+  },
+  "lineage": {
+    "internal_edges": 3266,
+    "external_or_unmodeled_unique_references": 0,
+    "same_name_elsewhere_count": 0,
+    "self_reference_count": 0,
+    "weak_component_count": 132,
+    "cycle_node_count": 0,
+    "max_topological_level": 33,
+    "isolated_nodes": [
+      "DP_004.INTERVENTION_TRACKING",
+      "ENRICHED_DEFAULT.ENRICHED_ELECTRICITY_NETWORK_PARAMETERS",
+      "ENRICHED_DEFAULT.ENRICHED_SAFETY_CULTURE_CRITICAL_RISK_CONTROL_STATIC_REPORTING_LABEL",
+      "LEGACY_NDS.DIMOUTAGEPROPOSALBLOCK",
+      "LEGACY_NDS.DIMOUTAGERESTORATIONSTEP",
+      "LEGACY_NDS.DIMPLANNEDOUTAGETYPE",
+      "LEGACY_NDS.DIMPLANNEDWORKORDER",
+      "LEGACY_NDS.DIMTUIMASTER",
+      "LEGACY_NDS.FACTSAIDIPLANNED_CDC",
+      "LEGACY_NDS.FACTSAIDIUNPLANNED_CDC",
+      "LEGACY_NDS.FACTSAIFI",
+      "LEGACY_NDS.FACTSAIFI_CDC",
+      "RAW_CALLCENTRE.RAW_TELNET_COMMS_EXTRACT_LOG",
+      "RAW_DEFAULT.RAW_ADDRESS",
+      "RAW_DEFAULT.RAW_CUSTOMER_SUPPLY_POINT",
+      "RAW_DEFAULT.RAW_FEEDER",
+      "RAW_DEFAULT.RAW_MVLV_TRANSFORMER",
+      "RAW_DEFAULT.RAW_SUBSTATION",
+      "RAW_SAP.STXH",
+      "TRANSFORM_DEFAULT.TRANSFORM_DIM_NETWORK_ASSET_020"
+    ]
+  },
+  "subgraphs": {
+    "unique_nodes_covered": 1981,
+    "nodes_not_covered": 417,
+    "unknown_step_count": 98,
+    "empty": [
+      "DAA-2765-ADMS-OMS-Current-state",
+      "daa-2533-enriched-oms-outage-table"
+    ]
+  },
+  "jobs": {
+    "with_subgraph_references": 15,
+    "with_exclude_selector": 16,
+    "with_wildcards": 2,
+    "selector_issue_count": 13,
+    "selector_issues": [
+      {
+        "job_id": "40",
+        "job_name": "Process Conan",
+        "selector_kind": "include",
+        "location": "TRANSFORM_CALLCENTRE",
+        "name": "TRANSFORM_LATEST_RECORD_PER_ICP",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "69",
+        "job_name": "Process DIM_TRANSFORMER",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_DIM_TRANSFORMER_1",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "69",
+        "job_name": "Process DIM_TRANSFORMER",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_DIM_TRANSFORMER_2",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "33",
+        "job_name": "Process Network Asset Management and Maintenance",
+        "selector_kind": "exclude",
+        "location": "ENRICHED_DEFAULT",
+        "name": "ENRICHED_CDC_STANDARDS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "33",
+        "job_name": "Process Network Asset Management and Maintenance",
+        "selector_kind": "exclude",
+        "location": "ENRICHED_DEFAULT",
+        "name": "ENRICHED_CURRENT_STANDARDS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_ELECTRICITY_NETWORK_SECTION_PATH_03",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_165",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_225",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "84",
+        "job_name": "Process Network Section Model",
+        "selector_kind": "include",
+        "location": "TRANSFORM_DEFAULT",
+        "name": "TRANSFORM_FACT_ELECTRICITY_NETWORK_SECTION_325",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "82",
+        "job_name": "Process Safety Culture",
+        "selector_kind": "include",
+        "location": "DP_010",
+        "name": "SAFETY_CULTURE_DATA_FEED_FOR_INSPECTION_ITEMS_CRITICAL_RISK_QUESTIONS",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "26",
+        "job_name": "Process VTS Extracts",
+        "selector_kind": "include",
+        "location": "BI_SMARTMETER",
+        "name": "FACT_LOOSE_NEUTRAL_DETECTION",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "26",
+        "job_name": "Process VTS Extracts",
+        "selector_kind": "exclude",
+        "location": "BI_CORE",
+        "name": "DIM_DATE",
+        "selector_type": "node",
+        "wildcard": false
+      },
+      {
+        "job_id": "20",
+        "job_name": "Process to DIM_DATE",
+        "selector_kind": "include",
+        "location": "BI_CORE",
+        "name": "DIM_DATE",
+        "selector_type": "node",
+        "wildcard": false
+      }
+    ],
+    "with_possible_trailing_boolean_operator": [
+      "Process to FIXED_ASSET"
+    ],
+    "with_unbalanced_braces": [
+
+    ],
+    "missing_subgraph_references": [
+
+    ],
+    "estimated_unique_nodes_covered": 982,
+    "estimated_nodes_not_covered": 1416,
+    "largest_estimated_direct_selections": [
+      {
+        "name": "Process Siebel",
+        "estimated_nodes": 201,
+        "subgraphs": "SIEBEL"
+      },
+      {
+        "name": "Process Siebel SR Activity",
+        "estimated_nodes": 122,
+        "subgraphs": "SIEBEL-SR-ACTIVITY"
+      },
+      {
+        "name": "Process Network Section Model",
+        "estimated_nodes": 90,
+        "subgraphs": "ai-network-section-model"
+      },
+      {
+        "name": "Process Capital Delivery",
+        "estimated_nodes": 87,
+        "subgraphs": "NPC-2030-CAPITALDELIVERY"
+      },
+      {
+        "name": "Process LV Restoration",
+        "estimated_nodes": 66,
+        "subgraphs": "DAA-24-LV-Restoration"
+      },
+      {
+        "name": "Process HSE Worked Hours",
+        "estimated_nodes": 64,
+        "subgraphs": "daa-2052-hse-part-1"
+      },
+      {
+        "name": "Process GIS Data Extracts Electricity Assets",
+        "estimated_nodes": 57,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Safety Culture",
+        "estimated_nodes": 55,
+        "subgraphs": "Safety Culture"
+      },
+      {
+        "name": "Process Fact Half Hourly Usage",
+        "estimated_nodes": 44,
+        "subgraphs": "Process FactHalfHourlyUsage"
+      },
+      {
+        "name": "Process Conan",
+        "estimated_nodes": 41,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Network Asset Management and Maintenance",
+        "estimated_nodes": 38,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Feeder and Zone Substation Load Fact Tables",
+        "estimated_nodes": 34,
+        "subgraphs": "Job - Feeder and Zone Substation Load Fact Tables"
+      },
+      {
+        "name": "Process DIM_TRANSFORMER",
+        "estimated_nodes": 28,
+        "subgraphs": ""
+      },
+      {
+        "name": "Process Fact Power Quality",
+        "estimated_nodes": 25,
+        "subgraphs": "DAA-3056 Intellihub NODS Ingestion"
+      },
+      {
+        "name": "Process Corrective Maintenance Groupings",
+        "estimated_nodes": 21,
+        "subgraphs": "DAA-2654: CM Grouping"
+      }
+    ]
+  },
+  "secret_scan": {
+    "finding_count": 0,
+    "findings": [
+
+    ]
+  },
+  "sql_text_reference_audit": {
+    "unresolved_ref_target_count": 13,
+    "unresolved_ref_occurrence_count": 14,
+    "structured_no_link_reference_count": 254,
+    "structured_no_link_unique_target_count": 183,
+    "structured_no_link_not_modeled_target_count": 14
+  }
+}

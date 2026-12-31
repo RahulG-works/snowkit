@@ -1,0 +1,5 @@
+file,name,package_id,release_id,configured_node_type_count,disabled_node_type_ids,default_storage_locations
+base-node-types-134.yml,base-node-types-134,@coalesce/snowflake/base-node-types,0212bdf5-3463-41f2-b552-de7f44cf0ff5,6,173;188;194;204;205;248,""
+data-security-package.yml,data-security-package,@coalesce/snowflake/data-security-package,49964728-ac8a-4c74-bd9f-b58c90794d21,2,"",CURATED_DEFAULT
+external-data-package-120.yml,external-data-package-120,@coalesce/external-data-package,c26af3cf-6c35-4e12-9936-dc215fd469bb,10,298;299;303;323;324;327;346;347;372,RAW_DEFAULT
+snowflake-cortex-300.yml,snowflake-cortex-300,@coalesce/snowflake/cortex,11b0cdb6-3f15-4af2-9f4b-13a90d6093cf,7,261;262;271;279;337;429,""

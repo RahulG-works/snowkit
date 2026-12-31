@@ -1,0 +1,150 @@
+{
+  "cdc_nodes": 317,
+  "cdc_technical_cols": {
+    "SOURCE_CHANGE_TIME": 286,
+    "SOURCE_CHANGE_OPERATION_NAME": 286,
+    "IS_DELETED_FLAG": 286,
+    "SOURCE_CHANGE_SEQUENCE": 286,
+    "SOURCE_CHANGE_OPERATION_NUMBER": 282,
+    "LOAD_TIMESTAMP": 19,
+    "VALIDFROM_DATE": 13,
+    "SYSTEM_CREATE_DATE": 12,
+    "CHANGE_NUMBER": 10,
+    "SYSTEM_UPDATE_DATE": 10,
+    "DELETION_INDICATOR": 10,
+    "SE_HISTORY_VALIDFROM": 9,
+    "CHANGED_ON": 9,
+    "SE_HISTORY_VALIDTO": 9
+  },
+  "current_nodes": 394,
+  "current_technical_cols": {
+    "IS_DELETED_FLAG": 287,
+    "SOURCE_CHANGE_TIME": 287,
+    "SOURCE_CHANGE_SEQUENCE": 285,
+    "SOURCE_CHANGE_OPERATION_NAME": 285,
+    "SOURCE_CHANGE_OPERATION_NUMBER": 282,
+    "SYSTEM_CREATE_DATE": 74,
+    "LOAD_TIMESTAMP": 67,
+    "VERSION_NUMBER": 15,
+    "VALIDFROM_DATE": 13,
+    "UTC_CONVERSION_TIME_ZONE_CODE": 13,
+    "TIME_ZONE_RULE_VERSION_NUMBER": 13,
+    "SNOWFLAKE_DELETED": 13,
+    "SYSTEM_UPDATE_DATE": 11,
+    "DELETION_INDICATOR": 10
+  },
+  "sample_cdc": {
+    "name": "ENRICHED_SAP_CDC_LFB1",
+    "sqlType": "80",
+    "mat": "dynamic table",
+    "cols_tail": [
+      "PREPAY_RELEVANT",
+      "ASSIGN_TEST",
+      "SOURCE_CHANGE_OPERATION_NUMBER",
+      "SOURCE_CHANGE_SEQUENCE",
+      "SOURCE_CHANGE_TIME",
+      "SOURCE_CHANGE_OPERATION_NAME",
+      "IS_DELETED_FLAG",
+      "IS_LATEST_FLAG"
+    ],
+    "cfg": {
+      "insertStrategy": "UNION ALL",
+      "lagSpecification": {
+        "items": [
+          {
+            "lagPeriod": "Hours",
+            "lagValue": "4"
+          }
+        ]
+      },
+      "recordVersioning": "Datetime Column",
+      "refresh_mode": "INCREMENTAL"
+    }
+  },
+  "sample_cdc_join": "FROM {{ ref('RAW_SAP', 'LFB1') }} \"LFB1\"\nWHERE \"MANDT\" IN ('310','100')",
+  "sample_current": {
+    "name": "ENRICHED_SAP_CURRENT_LFB1",
+    "sqlType": "80",
+    "mat": "dynamic table",
+    "deps": [
+      "ENRICHED_SAP_CDC_LFB1"
+    ],
+    "join": "FROM {{ ref('ENRICHED_DEFAULT', 'ENRICHED_SAP_CDC_LFB1') }} \"ENRICHED_SAP_CDC_LFB1\"\nWHERE \"IS_LATEST_FLAG\" AND NOT \"IS_DELETED_FLAG\""
+  },
+  "current_reads_cdc": 314,
+  "cdc_reads_raw": 317,
+  "fact_key_columns": 297,
+  "fact_key_columns_not_null": 27,
+  "fact_degenerate_like_cols": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    7,
+    7,
+    7,
+    8,
+    10
+  ],
+  "dim_column_count_stats": [
+    4,
+    13,
+    511
+  ],
+  "fact_column_count_stats": [
+    8,
+    16,
+    58
+  ],
+  "curated_data_domains": {
+    "Electricity": 175,
+    "Customer": 48,
+    "Digital": 4,
+    "Electricity - Data": 3,
+    "Electricity - Operate and Maintain": 3,
+    "Policy Insights Regulations & Sustainability": 2,
+    "Legal & Assurance": 2,
+    "": 1
+  },
+  "curated_locations": {
+    "CURATED_DEFAULT": 139,
+    "CURATED_CUSTOMER": 47,
+    "CURATED_SMARTMETER": 31,
+    "CURATED_CALLCENTRE": 12,
+    "CURATED_SAFETY": 9
+  }
+}

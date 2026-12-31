@@ -1,0 +1,14 @@
+file,name,triggers,jobs,coa_version
+SQL-Linting.yml,CI SQL Lint,pull_request,coalesce_sql_lint,
+cancel-ci-on-closed-pr.yml,Cancel Workflows For Closed PRs,pull_request,cancel,
+coalesce-job-impact.yml,CI Job Impact Analysis,pull_request,detect_environment; job_impact_analysis,7.39.0
+deploy-coalesce.yml,Deploy Coalesce,pull_request,resolve; process_deployment_steps; deploy,7.52.1
+development-standards.yml,CI Development Standards,pull_request,detect_environment; development_standards_check,7.39.0
+nodetype-change-report.yml,Report on nodeType or Package changes as these require special review/approval,pull_request; workflow_dispatch,changed-files,
+non-prod-informatica-s3-sync.yml,Non-Prod Informatica S3 Sync,workflow_dispatch; push,non-prod-deploy,
+plan-deploymemt.yml,CI Deployment Plan,pull_request,detect_environment; plan,7.39.0
+process-deployment-steps.yml,Process Deployment Steps,workflow_call,process,
+prod-informatica-s3-sync.yml,Prod Informatica S3 Sync,workflow_dispatch; push,prod-deploy,
+run-coa-refresh.yml,Run COA Refresh,workflow_dispatch,resolve; process_refresh; refresh,7.52.1
+sync-branches.yml,Branch Sync Test,push,sync-main-to-preprod; sync-main-to-test,
+validate-coa-refresh.yml,Validate COA Refresh Command,pull_request_target; issue_comment,resolve; validate_deployment_plan; validate_refresh; publish_validation,

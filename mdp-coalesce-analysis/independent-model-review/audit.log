@@ -1,0 +1,29 @@
+279d4ea801b87d8b30dcc006c49277c4eb019997aea78961e92053c2a9e51797
+PASS file hashes 2618
+ids 85836 distinct 85823 names 85835 refs 63029 missing 1804 distinct missing 378 flags [687, 141, 231]
+[[["0", "0"], ["cad59f96-189f-4eed-b83e-d3d30b0b73b3", "956e38fc-a997-41d1-bcf2-acf453c8b976"]], [["0", "0"], ["cad59f96-189f-4eed-b83e-d3d30b0b73b3", "45999876-e9cc-45a0-ad7a-4cf256778940"]]]
+PASS inventory nodes 2398
+PASS inventory columns 85836
+raw deps 3389
+PASS edges 3266
+PASS location flows 121
+PASS layer flows 19
+{3=>238, 4=>226, 1=>806, 0=>514, 2=>614}
+{"25"=>293, "30"=>7, "32"=>52, "80"=>2, "26"=>8, "56"=>11}
+[2398, 33, 524, 362, 20]
+dimensions 128 facts 43
+{["table", false]=>124, ["table", true]=>3, ["view", false]=>1}
+["CURATED_CUSTOMER.FACT_CUSTOMER_PROJECT_VARIATION", "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_EVENT", "CURATED_DEFAULT.FACT_DISTRIBUTED_GENERATION_RESERVATION", "CURATED_DEFAULT.FACT_ELECTRICITY_NETWORK_SECTION", "CURATED_DEFAULT.FACT_MATERIAL_DOCUMENTS", "CURATED_SAFETY.FACT_HSE_STATISTICS", "CURATED_SMARTMETER.FACT_HALF_HOURLY_ESTIMATED_USAGE", "CURATED_SMARTMETER.FACT_HALF_HOURLY_USAGE"]
+PASS entities 238
+PASS model columns 6734
+PASS entity lineage 171
+PASS product inputs 226
+PASS dimension keys 125
+PASS forward column paths 668
+curated 358 unique columns 358
+{["column_lineage", "true"]=>299, ["exact_key_name_match", "true"]=>23, ["naming_convention", "true"]=>26, ["naming_convention", "false"]=>6, ["column_lineage", "false"]=>2, ["exact_key_name_match", "false"]=>2}
+wrong ancestry 0
+{"fact"=>258, "other"=>53, "dim"=>7}
+curated FK descriptions 196
+non key paths 3
+[["DIM_DATE", 55, 45], ["DIM_TIME_OF_DAY", 13, 11], ["DIM_ICP", 13, 13], ["DIM_CUSTOMER_ACCOUNT", 11, 6], ["DIM_SERVICE_REQUEST", 8, 6], ["DIM_WBS_ELEMENT", 7, 7]]
