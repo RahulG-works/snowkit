@@ -1,12 +1,15 @@
 # Pack 06: Coalesce-to-Dagster migration inventories (jobs, hidden dependencies, per-node treatment).
 require_relative "gen_common"
-nodes = load_nodes; v = nodes.values; pmap = env_map
+nodes = load_nodes; v = nodes.values
+# The View template never reads materializationType: it only issues CREATE OR REPLACE VIEW, so report what is built.
+v.each { |n| n.define_singleton_method(:mat) { "view" } if n.sql == "32" }
+ pmap = env_map
 byid = {}; v.each { |n| byid[n.id] = n }
 edges = v.flat_map { |n| n.deps.map { |d| [d, n.key] } }.reject { |a, b| a == b }.uniq
 up = Hash.new { |h, k| h[k] = [] }; down = Hash.new { |h, k| h[k] = [] }; edges.each { |a, b| up[b] << a; down[a] << b }
 walk = lambda { |start, adj| seen = Set.new; st = start.dup; until st.empty?; x = st.pop; (adj[x] || []).each { |y| next if seen.include?(y); seen << y; st << y }; end; seen }
 strip = lambda { |s| s.to_s.gsub(/\/\*.*?\*\//m, "").lines.map { |l| l.sub(/--.*$/, "") }.join.strip }
-verbs = lambda { |s| strip.(s).split(";").map { |x| x.strip.split(/\s+/).first.to_s.upcase }.select { |w| %w[DELETE UPDATE MERGE TRUNCATE INSERT SELECT EXECUTE CALL].include?(w) }.uniq.sort.join("+") }
+verbs = lambda { |s| strip.(s).split(";").map { |x| x.strip.sub(/\A(?:BEGIN\s+|IF\b.*?\bTHEN\s+)+/im, "").split(/\s+/).first.to_s.upcase }.select { |w| %w[DELETE UPDATE MERGE TRUNCATE INSERT SELECT EXECUTE CALL].include?(w) }.uniq.sort.join("+") }
 TYPE = { "Source" => "Source", "25" => "Dimension", "26" => "Fact", "56" => "Fact (looped load)", "30" => "Persistent stage", "31" => "Transform", "32" => "View", "33" => "Transform (date)", "55" => "Transform (looped load)", "76" => "Copy Into", "80" => "Dynamic table" }
 tname = lambda { |n| TYPE[n.sql] || "Package: #{n.sql.split(':::').first}" }
 akey = lambda { |n| m = pmap[n.loc]; [m["database"].sub(/\AEDW_PROD_/, ""), m["schema"], n.name].map { |x| x.gsub(/[^A-Za-z0-9_]/, "_") }.join("/") }

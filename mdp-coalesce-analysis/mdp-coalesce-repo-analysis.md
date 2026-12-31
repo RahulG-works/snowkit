@@ -107,6 +107,8 @@ Evidence: `inventory/files.csv` contains every file's relative path, top-level a
 | cortex search service | 1 |
 | (none/source) | 393 |
 
+`table` here is the configured materialization setting. Three of the 1,106 use the View node type, whose create SQL only builds views: `CURATED_DEFAULT.DIM_HOUR_OF_DAY`, `ENRICHED_DEFAULT.ENRICHED_HVSPEC_CURRENT_ASSET` and `TRANSFORM_DEFAULT.STAGE_EIEP3_DETAIL_DATA_QUALITY_SUMMARY`. By object actually built, the export has 1,103 ordinary tables and 636 views.
+
 | Location-derived layer | Nodes | Share |
 | --- | --- | --- |
 | Raw/source | 496 | 20.7% |

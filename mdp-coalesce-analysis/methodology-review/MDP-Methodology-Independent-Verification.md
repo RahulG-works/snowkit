@@ -89,7 +89,7 @@ The [Kimball Group bus architecture](https://www.kimballgroup.com/data-warehouse
 | K6 | Key integrity | 1 | 1 | Unknown members are common. Six flagged surrogate keys are marked non-null; 18 nodes have true column-test flags. Neither proves live integrity. |
 | K7 | Conformance and bus matrix | 1 | 1 | 41 shared dimensions. No explicit bus matrix located. Reuse alone does not prove matching domains. |
 | K8 | History strategy | 1 | 1 | Native and effective-dated patterns exist. Requirements and as-of correctness remain unverified. |
-| K9 | Dimension techniques | 2 | 2 | Created/closed service-request dates and a bridge demonstrate techniques. Of 29 DIM-prefixed type-32 objects, 28 are views and DIM_HOUR_OF_DAY is a table. Not all are role-playing. |
+| K9 | Dimension techniques | 2 | 2 | Created/closed service-request dates and a bridge demonstrate techniques. All 29 DIM-prefixed type-32 objects are built as views; DIM_HOUR_OF_DAY is configured as a table, but its template creates a view. Not all are role-playing. |
 | K10 | Consumer consistency | 1 | 1 | 53 direct Enriched readers and 14 legacy-style names. This is a local governance proxy, not a universal Kimball naming rule. |
 
 ### Inmon: 8/20 to 7/20
